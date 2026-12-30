@@ -1,0 +1,4258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Родове дерево — Костенко (Лукаш) Анна Олександрівна</title>
+  <style>
+    /* Рушник: біле полотно, нитка свого кольору на кожну гілку роду; покоління йдуть стовпцями зліва направо */
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --field: #f5f2f1;
+      --card: #ffffff;
+      --ink: #1b1718;
+      --soft: #625a5c;
+      --line: #dcd5d4;
+      --edge: #a89d9f;
+      --inv: #ffffff;
+
+      /* Нитки гілок роду */
+      --luk: #b3152a; /* Лукаш / головна — малиново-червона */
+      --had: #262223; /* Гадевич — графітова */
+      --mai: #1d4f91; /* Майданюк — кобальтова */
+      --nes: #2b6a3d; /* Нещадим — смарагдова */
+      --she: #8f5d00; /* Шевченко — вохриста */
+      --zhu: #6b3fa0; /* Журба (вітчим) — сливова */
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171314;
+        --field: #1e191a;
+        --card: #2a2325;
+        --ink: #f1ebe8;
+        --soft: #b9aeb0;
+        --line: #40383a;
+        --edge: #6a5f61;
+        --inv: #171314;
+
+        --luk: #ff7d84;
+        --had: #d9cfd1;
+        --mai: #84b6f2;
+        --nes: #86cc93;
+        --she: #ecbb55;
+        --zhu: #c59ef7;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Arsenal", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Old Standard TT", Georgia, "Times New Roman", serif;
+    }
+
+    /* Header */
+    header.top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      padding: 16px 24px 14px;
+      background: var(--bg);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 3px 0 0;
+      font-family: "Old Standard TT", Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--soft);
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tools input[type="search"],
+    .tools button {
+      min-height: 40px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 0 12px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tools input[type="search"] {
+      width: 210px;
+    }
+    .tools input[type="search"]::placeholder { color: var(--soft); }
+    .tools button { cursor: pointer; }
+    .tools button:hover { background: var(--field); }
+    .tools button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .seg {
+      display: inline-flex;
+    }
+    .seg button { border-radius: 0; }
+    .seg button:first-child { border-radius: 3px 0 0 3px; border-right: 0; }
+    .seg button:last-child { border-radius: 0 3px 3px 0; }
+    .tools button.sq {
+      width: 40px;
+      padding: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Вишита смужка (рушник) */
+    .band {
+      height: 21px;
+      width: 100%;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .band::before, .band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+    .band::before {
+      background-color: var(--luk);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='19' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M13 2h2v2h-2zM11 4h2v2h-2zM15 4h2v2h-2zM9 6h2v2h-2zM17 6h2v2h-2zM7 8h2v3h-2zM19 8h2v3h-2zM9 11h2v2h-2zM17 11h2v2h-2zM11 13h2v2h-2zM15 13h2v2h-2zM13 15h2v2h-2zM0 8h3v3H0zM25 8h3v3h-3z'/%3E%3C/svg%3E") repeat-x center;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='19' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M13 2h2v2h-2zM11 4h2v2h-2zM15 4h2v2h-2zM9 6h2v2h-2zM17 6h2v2h-2zM7 8h2v3h-2zM19 8h2v3h-2zM9 11h2v2h-2zM17 11h2v2h-2zM11 13h2v2h-2zM15 13h2v2h-2zM13 15h2v2h-2zM0 8h3v3H0zM25 8h3v3h-3z'/%3E%3C/svg%3E") repeat-x center;
+    }
+    .band::after {
+      background-color: var(--ink);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='19' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M13 8h2v3h-2zM5 4h2v2H5zM21 4h2v2h-2zM5 13h2v2H5zM21 13h2v2h-2z'/%3E%3C/svg%3E") repeat-x center;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='19' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M13 8h2v3h-2zM5 4h2v2H5zM21 4h2v2h-2zM5 13h2v2H5zM21 13h2v2h-2z'/%3E%3C/svg%3E") repeat-x center;
+    }
+
+    /* Main 2-column workspace */
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      height: max(620px, calc(100dvh - 140px));
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Tree viewport */
+    #tree-wrap {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--field);
+      background-image: radial-gradient(circle, var(--line) 1px, transparent 1.5px);
+      background-size: 14px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #tree-gens {
+      position: relative;
+      height: 36px;
+      flex-shrink: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      z-index: 10;
+    }
+    #tree-gens-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 36px;
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+    .gen-col {
+      position: absolute;
+      top: 0;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--soft);
+      white-space: nowrap;
+      padding-left: 4px;
+    }
+    .gen-col b {
+      font-family: "Old Standard TT", Georgia, serif;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    #tree-view {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+    #tree-view.dragging { cursor: grabbing; }
+
+    #tree-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+    }
+    #tree-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+    #tree-nodes {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Person card (.n) */
+    .n {
+      position: absolute;
+      width: 256px;
+      height: 114px;
+      padding: 10px 26px 10px 12px;
+      border-radius: 3px;
+      border: 1px solid var(--edge);
+      border-inline-start: 7px solid var(--c, var(--luk));
+      background: var(--card);
+      color: var(--ink);
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+      font-family: inherit;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .n .maiden-line {
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--soft);
+      font-style: italic;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .n.on .maiden-line {
+      color: var(--inv);
+      opacity: 0.92;
+    }
+    .n .ava {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+    }
+    .n .ntxt {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .photo-thumb {
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--field);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-thumb span {
+      display: block;
+      font-size: 11.5px;
+      padding: 4px 6px;
+      color: var(--soft);
+      line-height: 1.25;
+    }
+    dialog#lightbox {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 12px;
+      max-width: 92vw;
+      max-height: 92vh;
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+    }
+    dialog#lightbox img {
+      max-width: 86vw;
+      max-height: 78vh;
+      display: block;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+    dialog#lightbox .lb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .n:hover {
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      border-color: var(--c, var(--luk));
+    }
+    .n b {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.18;
+      display: block;
+    }
+    .n small {
+      font-size: 13px;
+      line-height: 1.25;
+      color: var(--soft);
+      display: block;
+    }
+    .n.pat {
+      border-style: dashed;
+      border-color: var(--c, var(--edge));
+      border-inline-start-style: solid;
+      background: var(--field);
+    }
+    .n.sib {
+      width: 236px;
+      height: 92px;
+      padding: 8px 24px 8px 11px;
+      border-inline-start-width: 3px;
+    }
+    .n.sib b {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .n.sib small {
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .n.on {
+      background: var(--c, var(--luk));
+      color: var(--inv);
+      border-color: var(--c, var(--luk));
+    }
+    .n.on small { color: var(--inv); opacity: 0.9; }
+    .n.on .bg { background: rgba(255,255,255,0.2); color: var(--inv); border-color: var(--inv); }
+
+    /* Inline relation badge */
+    .bg {
+      display: inline-block;
+      font-style: normal;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 3px;
+      border: 1px solid var(--edge);
+      background: var(--field);
+      color: var(--ink);
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+    .bg.may { border-style: dashed; }
+
+    /* Evidence diamond (.d) */
+    .d {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 9px;
+      height: 9px;
+      transform: rotate(45deg);
+      border: 1.5px solid var(--c, var(--ink));
+      background: transparent;
+      display: block;
+    }
+    .d.doc { background: var(--c, var(--ink)); }
+    .d.mix {
+      background: linear-gradient(135deg, var(--c, var(--ink)) 50%, transparent 50%);
+    }
+    .n.on .d { border-color: var(--inv); }
+    .n.on .d.doc { background: var(--inv); }
+    .n.on .d.mix { background: linear-gradient(135deg, var(--inv) 50%, transparent 50%); }
+
+    /* Collapse / expand ancestor toggle (.t) */
+    .t {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--edge);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 4;
+    }
+    .t:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Sibling toggle pill (.sib-btn) */
+    .sib-btn {
+      position: absolute;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 18px;
+      height: 22px;
+      white-space: nowrap;
+      padding: 1px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--edge);
+      background: var(--bg);
+      color: var(--soft);
+      cursor: pointer;
+      z-index: 4;
+    }
+    .sib-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* List view */
+    #people-list {
+      display: none;
+      overflow: auto;
+      background: var(--bg);
+      padding: 16px 20px;
+    }
+    #people-list.active { display: block; }
+    #tree-wrap.hidden { display: none; }
+
+    table.plist {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.plist th {
+      position: sticky;
+      top: 0;
+      background: var(--field);
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 2px solid var(--line);
+      font-size: 13px;
+      color: var(--soft);
+    }
+    table.plist td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.plist tr.gen-head td {
+      background: var(--field);
+      font-family: "Old Standard TT", Georgia, serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 7px 10px;
+    }
+    table.plist tbody tr.p-row { cursor: pointer; }
+    table.plist tbody tr.p-row:hover { background: var(--field); }
+    table.plist tbody tr.p-row[aria-current="true"] {
+      background: var(--field);
+      outline: 2px solid var(--ink);
+      outline-offset: -2px;
+    }
+    .branch-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+
+    /* Detail Sidebar (<aside>) */
+    aside#card-pane {
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      overflow-y: auto;
+      padding: 20px 22px 28px;
+    }
+    .aside-bar {
+      height: 5px;
+      border-radius: 2px;
+      margin-bottom: 12px;
+    }
+    aside h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .aside-meta {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--soft);
+    }
+    .status-box {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 3px;
+      background: var(--field);
+      border-left: 4px solid var(--edge);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .status-box .d-inline {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      border: 1.5px solid var(--ink);
+    }
+    .status-box .d-inline.doc { background: var(--ink); }
+    .status-box .d-inline.mix { background: linear-gradient(135deg, var(--ink) 50%, transparent 50%); }
+
+    aside h3 {
+      margin: 20px 0 8px;
+      font-size: 17px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+    }
+
+    /* Chronology timeline */
+    ol.life {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 16px;
+      border-left: 1.5px solid var(--line);
+    }
+    ol.life li {
+      position: relative;
+      padding: 0 0 10px 10px;
+      font-size: 14.5px;
+    }
+    ol.life li::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+    }
+    ol.life li .yr {
+      font-family: "Old Standard TT", Georgia, serif;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    ul.notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+    }
+    ul.notes li { margin-bottom: 6px; }
+
+    .rel-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rel-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 4px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--edge);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+    .rel-btn:hover {
+      border-color: var(--ink);
+      background: var(--field);
+    }
+    .rel-btn span {
+      color: var(--soft);
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    .src-link {
+      display: block;
+      font-size: 13.5px;
+      color: var(--mai);
+      text-decoration: none;
+      padding: 4px 0;
+      word-break: break-word;
+    }
+    .src-link:hover { text-decoration: underline; }
+
+    /* Footer legend & search plan */
+    section.below {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 24px 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    section.below h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .legend-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+    }
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .leg-line {
+      width: 28px;
+      height: 0;
+      border-top: 2px solid var(--ink);
+      display: inline-block;
+    }
+    .leg-line.dash { border-top-style: dashed; }
+    .leg-line.dot { border-top-style: dotted; }
+    .leg-line.step { border-top: 2px dashed var(--zhu); }
+
+    .plan-item {
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .plan-item b { display: inline; }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      #tree-wrap { height: 68vh; min-height: 460px; }
+      aside#card-pane {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+      section.below { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Родове дерево Анни Костенко (Лукаш)</h1>
+      <p>Одинадцять поколінь: Кучурган • Тирасполь • Кукли • Сердегівка • Ягубець (≈1720-ті — 1997)</p>
+    </div>
+    <div class="tools">
+      <input id="find-person" type="search" list="person-names" placeholder="Знайти людину" aria-label="Знайти людину" />
+      <datalist id="person-names"></datalist>
+
+      <div class="seg" role="group" aria-label="Режим перегляду">
+        <button id="btn-tree" aria-pressed="true">Дерево</button>
+        <button id="btn-list" aria-pressed="false">Список</button>
+      </div>
+
+      <button id="btn-sides" aria-pressed="false" title="Показати або сховати братів, сестер та вітчима">Показати бічні гілки</button>
+      <button id="btn-fit" title="Вмістити все дерево">Усе дерево</button>
+      <button id="btn-out" class="sq" title="Зменшити">−</button>
+      <button id="btn-in" class="sq" title="Збільшити">+</button>
+    </div>
+  </header>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <main>
+    <!-- Tree View -->
+    <div id="tree-wrap">
+      <div id="tree-gens"><div id="tree-gens-track"></div></div>
+      <div id="tree-view" tabindex="0" aria-label="Полотно родового дерева">
+        <div id="tree-stage">
+          <svg id="tree-svg" fill="none"></svg>
+          <div id="tree-nodes"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table List View -->
+    <div id="people-list" aria-label="Список людей у дереві"></div>
+
+    <!-- Detail Sidebar -->
+    <aside id="card-pane" aria-label="Картка людини"></aside>
+  </main>
+
+  <section class="below">
+    <div id="legend">
+      <h2>Умовні позначки</h2>
+      <div class="legend-grid" style="margin-bottom: 14px;">
+        <span class="leg-item"><span class="branch-dot" style="background:var(--luk)"></span>Лукаш (головна)</span>
+        <span class="leg-item"><span class="branch-dot" style="background:var(--had)"></span>Гадевич</span>
+        <span class="leg-item"><span class="branch-dot" style="background:var(--mai)"></span>Майданюк</span>
+        <span class="leg-item"><span class="branch-dot" style="background:var(--nes)"></span>Нещадим</span>
+        <span class="leg-item"><span class="branch-dot" style="background:var(--she)"></span>Шевченко</span>
+        <span class="leg-item"><span class="branch-dot" style="background:var(--zhu)"></span>Журба (вітчим)</span>
+      </div>
+      <div class="legend-grid" style="margin-bottom: 14px;">
+        <span class="leg-item"><span class="leg-line"></span> зв’язок відомий</span>
+        <span class="leg-item"><span class="leg-line dash"></span> індекс FamilySearch (перевірити скан)</span>
+        <span class="leg-item"><span class="leg-line dot"></span> відомо лише за по батькові</span>
+        <span class="leg-item"><span class="leg-line step"></span> вітчим / 2-й шлюб</span>
+      </div>
+      <div class="legend-grid">
+        <span class="leg-item"><span class="d-inline" style="display:inline-block;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--ink);background:var(--ink);"></span> підтверджено сканом</span>
+        <span class="leg-item"><span class="d-inline" style="display:inline-block;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--ink);background:linear-gradient(135deg, var(--ink) 50%, transparent 50%);"></span> родина + індекс FS</span>
+        <span class="leg-item"><span class="d-inline" style="display:inline-block;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--ink);"></span> зі слів родини</span>
+      </div>
+    </div>
+
+    <div id="search-plan">
+      <h2>Що ще шукаємо</h2>
+      <div class="plan-item"><b>Нещадим (Сердегівка):</b> знайти шлюб Власія й Домникії (~1904–1905) на неіндексованих сканах DGS 7811015 та просунутися до 1850-х і сповідних розписів.</div>
+      <div class="plan-item"><b>Шевченко (Сердегівка):</b> знайти шлюб Тарасія й Дарії (~1898–1903), а також отримати відповідь від ГДА СБУ / ДАЧО / ДАКО по слідчій справі Савви Тарасовича (1937).</div>
+      <div class="plan-item"><b>Майданюк (с. Ягубець, Христинівський р-н):</b> перевірити метричні книги с. Обозівка-Ягубець (ЦДІАК Ф. 127 оп. 1012, 1763–1916) по Тихону Яковичу та Олександрі Іванівні Майданюкам і пошукати Тихона Яковича в базах втрат ДСВ.</div>
+      <div class="plan-item"><b>Лукаш і Гадевич:</b> додати місця народження та батьків Василя Артемовича Лукаша (1945) й Бориса Гадевича.</div>
+    </div>
+  </section>
+
+  <dialog id="lightbox">
+    <img id="lb-img" src="" alt="" />
+    <div class="lb-bar">
+      <span id="lb-cap"></span>
+      <button id="lb-close" style="border:1px solid var(--ink);background:var(--bg);color:var(--ink);padding:4px 12px;border-radius:3px;cursor:pointer;">Закрити</button>
+    </div>
+  </dialog>
+
+  <script>
+    const GEN_LABELS = {
+      1: ['I', 'я'],
+      2: ['II', 'батьки'],
+      3: ['III', 'діди'],
+      4: ['IV', 'прадіди'],
+      5: ['V', 'прапрадіди'],
+      6: ['VI', 'прапрапрадіди'],
+      7: ['VII', '4×прадіди'],
+      8: ['VIII', '5×прадіди'],
+      9: ['IX', '6×прадіди'],
+      10: ['X', '7×прадіди'],
+      11: ['XI', '8×прадіди']
+    };
+
+    const BRANCHES = {
+      luk: { name: 'Лукаш', css: 'var(--luk)' },
+      had: { name: 'Гадевич', css: 'var(--had)' },
+      mai: { name: 'Майданюк', css: 'var(--mai)' },
+      nes: { name: 'Нещадим', css: 'var(--nes)' },
+      she: { name: 'Шевченко', css: 'var(--she)' },
+      zhu: { name: 'Журба', css: 'var(--zhu)' }
+    };
+
+    const EVIDENCE_TEXT = {
+      doc: 'Підтверджено архівним сканом',
+      mix: 'Родина + індекс FamilySearch (звірити скан)',
+      fam: 'Зі слів родини'
+    };
+
+    // Основні дані дерева (предки йдуть через father/mother, бічні — через sideOf)
+    const PEOPLE = [
+      // I — Я
+      {
+        id: 'anna_k',
+        name: 'Анна Олександрівна Костенко',
+        maiden: 'Лукаш',
+        sub: '29.04.1997, Кучурган',
+        gen: 1,
+        branch: 'luk',
+        ev: 'fam',
+        relation: 'Упорядниця дерева',
+        father: 'oleksandr_h',
+        mother: 'olha_l',
+        life: [
+          { y: '29.04.1997', t: 'Народилася в с. Кучурган, Роздільнянський р-н, Одеська обл.' }
+        ],
+        notes: [
+          'Дівоче прізвище — Лукаш; у шлюбі — Костенко.',
+          'Наразі досліджено материнську гілку до VII покоління (1850–1880-ті рр., с. Сердегівка на Черкащині).'
+        ],
+        search: 'За бажанням — додати гілку батька (Гадевич) і діда по матері (Лукаш).',
+        sources: []
+      },
+      {
+        id: 'maria_l',
+        name: 'Марія Олександрівна Лукаш',
+        sub: '28.08.1994, Кучурган',
+        badge: 'сестра',
+        gen: 1,
+        branch: 'luk',
+        ev: 'fam',
+        sideOf: 'anna_k',
+        relation: 'Рідна сестра',
+        life: [
+          { y: '28.08.1994', t: 'Народилася в с. Кучурган, Роздільнянський р-н, Одеська обл.' }
+        ],
+        notes: ['Старша сестра Анни Олександрівни.'],
+        search: '',
+        sources: []
+      },
+
+      // II — Батьки
+      {
+        id: 'oleksandr_h',
+        name: 'Олександр Борисович Гадевич',
+        sub: '18.04.1969, Очеретівка (Кучурган)',
+        gen: 2,
+        branch: 'had',
+        ev: 'fam',
+        relation: 'Батько',
+        father: 'borys_h',
+        mother: 'oleksandr_m',
+        life: [
+          { y: '18.04.1969', t: 'Народився в с. Очеретівка (Кучурган, Роздільнянський р-н, Одеська обл.).' }
+        ],
+        notes: [
+          'Носить дівоче прізвище матері — Гадевич; рідний батько — Борис Олександрович Бабій.',
+          'Вітчим (з 1972 р.) — Дмитро Іванович Потишко.'
+        ],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'vladyslav_potyshko',
+        name: 'Владислав Дмитрович Потишко',
+        sub: '26.08.1973',
+        badge: 'брат по матері',
+        gen: 2,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_h',
+        relation: 'Зведений брат тата по матері (син вітчима Дмитра Потишка)',
+        life: [{ y: '26.08.1973', t: 'Народився.' }],
+        notes: ['Син Стефанії Михайлівни (уродж. Гадевич) та Дмитра Івановича Потишка.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'oleksandr_b_babii',
+        name: 'Олександр Борисович Бабій',
+        sub: '1970',
+        badge: 'брат по батькові',
+        gen: 2,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_h',
+        relation: 'Зведений брат тата по батькові (син Бориса Бабія)',
+        life: [{ y: '1970', t: 'Народився.' }],
+        notes: ['Син Бориса Олександровича Бабія.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'natalia_b_babii',
+        name: 'Наталія Борисівна Бабій',
+        sub: '1973',
+        badge: 'сестра по батькові',
+        gen: 2,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_h',
+        relation: 'Зведена сестра тата по батькові (донька Бориса Бабія)',
+        life: [{ y: '1973', t: 'Народилася.' }],
+        notes: ['Донька Бориса Олександровича Бабія.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'daria_b_babii',
+        name: 'Дарія Борисівна Бабій',
+        sub: '31.10.1988',
+        badge: 'сестра по батькові',
+        gen: 2,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_h',
+        relation: 'Зведена сестра тата по батькові (донька Бориса Бабія)',
+        life: [{ y: '31.10.1988', t: 'Народилася.' }],
+        notes: ['Донька Бориса Олександровича Бабія.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'olha_l',
+        name: 'Ольга Василівна Лукаш',
+        maiden: 'Лукаш',
+        sub: '20.11.1970, Тирасполь, Молдова',
+        gen: 2,
+        branch: 'luk',
+        ev: 'fam',
+        relation: 'Мати',
+        father: 'vasyl_l',
+        mother: 'halyna_l',
+        life: [
+          { y: '20.11.1970', t: 'Народилася в м. Тирасполь, Молдова.' }
+        ],
+        notes: ['Донька Василя Артемовича Лукаша та Галини Віталіївни Лукаш (уродженої Майданюк / Журби).'],
+        search: 'Уточнити деталі про батькову лінію Лукашів.',
+        sources: []
+      },
+
+      // III — Діди (лінія батька)
+      {
+        id: 'borys_h',
+        name: 'Борис Олександрович Бабій',
+        sub: '10.1939',
+        gen: 3,
+        branch: 'had',
+        ev: 'fam',
+        father: 'oleksandr_s_babii',
+        mother: 'zoia_babii',
+        relation: 'Дід (по батькові)',
+        life: [
+          { y: '10.1939', t: 'Народився в жовтні 1939 р. (точний день невідомий).' }
+        ],
+        notes: [
+          'Батько Олександра Борисовича Гадевича (1969), Олександра (1970), Наталії (1973) та Дарії (1988) Бабіїв.'
+        ],
+        search: 'Уточнити точне місце народження (Щербанка чи інше село Одеської обл.).',
+        sources: []
+      },
+      {
+        id: 'oleksandr_o_babii',
+        name: 'Олександр Олександрович Бабій',
+        sub: 'старший брат Бориса • загинув у шахті',
+        badge: 'брат',
+        gen: 3,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'borys_h',
+        relation: 'Старший брат діда Бориса Бабія',
+        life: [],
+        notes: ['Трохи старший за Бориса (нар. до 1939); згорів у шахті на роботі.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'oleksandr_m',
+        name: 'Стефанія Михайлівна Пудина',
+        maiden: 'Гадевич',
+        sub: '14.10.1945, Папортно – Кучурган',
+        gen: 3,
+        branch: 'had',
+        ev: 'doc',
+        father: 'mykhailo_v_had',
+        mother: 'anna_m_had',
+        relation: 'Бабуся (по батькові)',
+        life: [
+          { y: '14.10.1945', t: 'Народилася в с. Папоротне (Папортно, Старосамбірський р-н, Львівська обл.; нині Paportno, Польща). Підтверджено свідоцтвом про народження: батьки — українці Гадевич Михайло Васильович та Гадевич Анна Михайлівна.' },
+          { y: '≈1953', t: 'У 8 років родина переїхала на ст. Веселий Кут (Великомихайлівський р-н, Одеська обл. — ймовірно, у межах переселення з Надсяння / обміну територіями 1951 р.).' },
+          { y: '1954', t: 'Переїзд до с. Кучурган (Очеретівка, вул. Терешкової); пішла до школи в 9 років.' },
+          { y: '1972', t: 'Шлюб із Дмитром Івановичем Потишком (раніше 1 рік була у шлюбі Липакова; згодом прізвище Пудина). Похована в с. Кучурган.' }
+        ],
+        notes: [
+          'Дівоче прізвище — Гадевич (його успадкував син Олександр Борисович).',
+          'Окрім Ольги, Василя та Миколи, у батьків ще двоє дітей померли маленькими.'
+        ],
+        search: 'Перевірити греко-католицькі метричні книги с. Папортно (Paportno, Перемишльський / Добромильський повіт) на FamilySearch та польських архівах!',
+        sources: [
+        ]
+      },
+      {
+        id: 'dmytro_potyshko',
+        name: 'Дмитро Іванович Потишко',
+        sub: 'чоловік Стефанії (1972) • вітчим Олександра',
+        badge: 'чоловік (1972)',
+        gen: 3,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_m',
+        spouseOf: 'oleksandr_m',
+        stepFatherOf: 'oleksandr_h',
+        linkType: 'step',
+        relation: 'Чоловік Стефанії (з 1972 р.), вітчим тата Олександра',
+        life: [{ y: '1972', t: 'Одружився зі Стефанією Михайлівною; у 1973 р. народився син Владислав.' }],
+        notes: ['Батько Владислава Дмитровича Потишка (26.08.1973).'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'olha_m_had',
+        name: 'Ольга Михайлівна Гадевич',
+        sub: '≈1926, Папортно → Сибір',
+        badge: 'сестра',
+        gen: 3,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_m',
+        relation: 'Старша сестра Стефанії Михайлівни',
+        life: [{ y: '≈1926', t: 'Старша за Стефанію на 19 років; переїхала до Сибіру. Син — Гадевич Григорій Григорович (1949).' }],
+        notes: ['Донька Михайла Васильовича Гадевича та Анни Михайлівни.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'vasyl_m_had',
+        name: 'Василь Михайлович Гадевич',
+        sub: '1935 або 1937, Папортно',
+        badge: 'брат',
+        gen: 3,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_m',
+        relation: 'Брат Стефанії Михайлівни',
+        life: [],
+        notes: ['Син Михайла Васильовича Гадевича та Анни Михайлівни.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'mykola_m_had',
+        name: 'Микола Михайлович Гадевич',
+        sub: 'с. Папортно',
+        badge: 'брат',
+        gen: 3,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_m',
+        relation: 'Брат Стефанії Михайлівни',
+        life: [],
+        notes: ['Син Михайла Васильовича Гадевича та Анни Михайлівни.'],
+        search: '',
+        sources: []
+      },
+
+      // III — Діди (лінія матері)
+      {
+        id: 'vasyl_l',
+        name: 'Василь Артемович Лукаш',
+        sub: '01.01.1944 (також 31.12.1945)',
+        gen: 3,
+        branch: 'luk',
+        ev: 'fam',
+        relation: 'Дід (по матері)',
+        father: 'artem_l',
+        mother: 'tetiana_i_l',
+        life: [
+          { y: '01.01.1944', t: 'Дата народження (також у родині фігурує 31.12.1945).' }
+        ],
+        notes: ['Чоловік Галини Віталіївни Лукаш. Має рідних братів Станіслава та Володимира.'],
+        search: 'Уточнити місце народження (Кучурган чи інше село) та точні роки народження братів.',
+        sources: []
+      },
+      {
+        id: 'stanislav_a_l',
+        name: 'Станіслав Артемович Лукаш',
+        sub: 'брат Василя Лукаша',
+        badge: 'брат',
+        gen: 3,
+        branch: 'luk',
+        ev: 'fam',
+        sideOf: 'vasyl_l',
+        relation: 'Рідний брат дідуся Василя Лукаша',
+        life: [],
+        notes: ['Син Артема Федосійовича Лукаша та Тетяни Іванівни Радченко.'],
+        search: 'Уточнити рік народження та місце проживання.',
+        sources: []
+      },
+      {
+        id: 'volodymyr_a_l',
+        name: 'Володимир Артемович Лукаш',
+        sub: 'брат Василя Лукаша',
+        badge: 'брат',
+        gen: 3,
+        branch: 'luk',
+        ev: 'fam',
+        sideOf: 'vasyl_l',
+        relation: 'Рідний брат дідуся Василя Лукаша',
+        life: [],
+        notes: ['Син Артема Федосійовича Лукаша та Тетяни Іванівни Радченко.'],
+        search: 'Уточнити рік народження та місце проживання.',
+        sources: []
+      },
+      {
+        id: 'halyna_l',
+        name: 'Галина Віталіївна Лукаш',
+        maiden: 'Майданюк (з 5 р. Журба)',
+        sub: '21.02.1950 (офіц. 05.03), Кукли',
+        gen: 3,
+        branch: 'luk',
+        ev: 'fam',
+        avatar: 'photos/avatar_halyna.jpg',
+        photos: [
+          { src: 'photos/halyna_lukash_child.jpg', cap: 'Галина Віталіївна в дитинстві (крайня зліва)' }
+        ],
+        relation: 'Бабуся (по матері)',
+        father: 'anton_m',
+        mother: 'maria_n',
+        life: [
+          { y: '21.02.1950', t: 'Фактично народилася у с. Кукли (Маневицький р-н, Волинська обл.); записана при народженні як Майданюк Галина Антонівна. Офіційна дата — 05.03.1950.' },
+          { y: '~1955', t: 'У 5 років (після другого шлюбу матері) змінено прізвище й по батькові на Журба Галина Віталіївна.' },
+          { y: '1959', t: 'Переїзд до с. Терешки (Черкаська обл.).' },
+          { y: '1970', t: 'Проживання в м. Тирасполь (народження доньки Ольги).' },
+          { y: '1973–1981', t: 'с. Новоукраїна, Роздільнянський р-н, Одеська обл.' },
+          { y: 'пізніше', t: 'Норильськ → с. Кучурган.' }
+        ],
+        notes: ['Головна оповідачка родинної історії (інтерв’ю 29.12.2026).'],
+        search: 'Перевірити домашній архів: старі фотографії з підписами на звороті, свідоцтва, поминальник.',
+        sources: []
+      },
+      {
+        id: 'mykola_zh',
+        name: 'Микола Віталійович Журба',
+        sub: '08.06.1956, Сердегівка',
+        badge: 'брат по матері',
+        gen: 3,
+        branch: 'zhu',
+        ev: 'fam',
+        sideOf: 'halyna_l',
+        father: 'vitaliy_zh',
+        mother: 'maria_n',
+        relation: 'Брат бабусі Галини по матері',
+        life: [
+          { y: '08.06.1956', t: 'Народився в с. Сердегівка, Черкаська обл.' }
+        ],
+        notes: ['Син Марії Василівни Нещадим та Віталія Івановича Журби.'],
+        search: 'Може пам’ятати додаткові деталі про Сердегівку, Терешки й родину Журбів.',
+        sources: []
+      },
+
+      // IV — Прадіди
+      {
+        id: 'oleksandr_s_babii',
+        name: 'Олександр Семенович Бабій',
+        sub: 'похов. с. Щербанка, Одеська обл.',
+        gen: 4,
+        branch: 'had',
+        ev: 'fam',
+        father: 'semen_i_babii',
+        mother: 'daria_i_babii',
+        relation: 'Прадід (батько Бориса Бабія)',
+        life: [],
+        notes: ['Чоловік Зої Бабій, батько Бориса (1939) та Олександра Бабіїв. Похований у с. Щербанка Одеської обл.'],
+        search: 'Перевірити військові бази ДСВ (poisk.re / pamyat-naroda) на «Бабий Александр Семенович» (с. Щербанка / Одеська обл.).',
+        sources: []
+      },
+      {
+        id: 'liudmyla_s_babii',
+        name: 'Людмила Семенівна Бабій',
+        sub: 'тітка Бориса Бабія',
+        badge: 'сестра',
+        gen: 4,
+        branch: 'had',
+        ev: 'fam',
+        sideOf: 'oleksandr_s_babii',
+        relation: 'Сестра Олександра Семеновича Бабія (тітка Бориса)',
+        life: [],
+        notes: ['Донька Семена Івановича Бабія та Дарії Іванівни.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'zoia_babii',
+        name: 'Зоя Бабій',
+        maiden: 'невідоме',
+        sub: 'похов. с. Щербанка, Одеська обл.',
+        gen: 4,
+        branch: 'had',
+        ev: 'fam',
+        relation: 'Прабабуся (мати Бориса Бабія)',
+        life: [],
+        notes: ['Дружина Олександра Семеновича Бабія. Похована у с. Щербанка Одеської обл.'],
+        search: 'Уточнити по батькові та дівоче прізвище.',
+        sources: []
+      },
+      {
+        id: 'mykhailo_v_had',
+        name: 'Михайло Васильович Гадевич',
+        sub: 'с. Папортно • українець • воював у ДСВ',
+        gen: 4,
+        branch: 'had',
+        ev: 'doc',
+        father: 'vasyl_had',
+        relation: 'Прадід (батько Стефанії Гадевич)',
+        life: [
+          { y: '1939–1945', t: 'Воював у Другій світовій війні.' },
+          { y: '14.10.1945', t: 'Записаний у свідоцтві про народження доньки Стефанії: «Гадевич Михаил Васильевич, украинец».' }
+        ],
+        notes: ['Чоловік Анни Михайлівни Гадевич (1906), батько Ольги (~1926), Василя, Миколи, Стефанії (1945) та ще двох дітей, які померли маленькими.'],
+        search: 'Перевірити метрики с. Папортно (Paportno) на FamilySearch та польських архівах!',
+        sources: [
+        ]
+      },
+      {
+        id: 'anna_m_had',
+        name: 'Анна Михайлівна Гадевич',
+        maiden: 'невідоме',
+        sub: '1906, с. Папортно • українка',
+        gen: 4,
+        branch: 'had',
+        ev: 'doc',
+        relation: 'Прабабуся (мати Стефанії Гадевич)',
+        life: [
+          { y: '1906', t: 'Народилася (неграмотна).' },
+          { y: '14.10.1945', t: 'Записана у свідоцтві про народження доньки Стефанії: «Гадевич Анна Михайловна, украинка».' }
+        ],
+        notes: ['Дружина Михайла Васильовича Гадевича.'],
+        search: 'Шукати шлюб із Михайлом Васильовичем Гадевичем у метриках с. Папортно (Paportno, ~1924–1926) для її дівочого прізвища.',
+        sources: [
+        ]
+      },
+      {
+        id: 'artem_l',
+        name: 'Артем Федосійович Лукаш',
+        sub: '1905 – після 1985 • о. Мойнак / Кучурган',
+        gen: 4,
+        branch: 'luk',
+        ev: 'doc',
+        father: 'fedosii_l',
+        photos: [
+          { src: 'photos/artem_lukash_award_1944.jpg', cap: 'Наказ про нагородження медаллю «За бойові заслуги» (п. 5 — стрілець 8-ї роти 3-го бат. гв. червоноармієць Лукаш Артем Федосійович, поранений 12.11.1944)' }
+        ],
+        relation: 'Прадід (батько Василя Лукаша)',
+        life: [
+          { y: '1905', t: 'Народився у 1905 р. (українець). У ювілейній картотеці 1985 р. місцем народження вказано: «Аральське море, острів Мойнак» (записано з помилкою як «Каб.-Карпатская обл.» замість Каракалпакії).' },
+          { y: '1944', t: 'Призваний до армії Полевим райвійськкоматом Одеської обл.; стрілець 8-ї стрілецької роти 3-го стрілецького батальйону (308 гв. сп 108 гв. сд 27 А ЮГВ), гв. червоноармієць.' },
+          { y: '12.11.1944', t: 'Поранений у бою; нагороджений медаллю «За бойові заслуги» за мужність, хоробрість і відвагу (ЦАМО Ф. 33, Оп. 687572, Спр. 1635).' },
+          { y: '06.04.1985', t: 'Нагороджений ювілейним орденом Вітчизняної війни II ступеня (ЦАМО, ювілейна картотека, шкаф 35, ящик 3, док. 81).' }
+        ],
+        notes: [
+          'По батькові «Федосійович» підтверджено мамою Анни (Ольгою Василівною) 30.12.2026.',
+          'ВАЖЛИВО (зі слів мами): «Лукаш» — не первісне його прізвище; раніше він мав інше прізвище (поки невідоме).',
+          'У наказі 1944 р. підтверджено: українець, безпартійний, раніше не нагороджувався, поранений 1 раз (12.11.1944).',
+          'Чоловік Тетяни Іванівни Лукаш; родина довгий час проживала в с. Кучурган Одеської обл.'
+        ],
+        search: 'З’ясувати первісне (справжнє) прізвище Артема Федосійовича, обставини зміни прізвища та історію походження з Аральського моря / о. Мойнак.',
+        sources: [
+          { label: 'ДСВ: Медаль «За бойові заслуги» (12.11.1944, poisk.re)', url: 'https://poisk.re/awards/37685716' },
+          { label: 'ДСВ: Орден Вітчизняної війни II ст. (06.04.1985, poisk.re)', url: 'https://poisk.re/awards/anniversaries/1515948550' }
+        ]
+      },
+      {
+        id: 'tetiana_i_l',
+        name: 'Тетяна Іванівна Лукаш',
+        maiden: 'Радченко',
+        sub: '10.02.1915, Брянська обл.',
+        gen: 4,
+        branch: 'luk',
+        ev: 'fam',
+        father: 'ivan_radchenko',
+        relation: 'Прабабуся (мати Василя Лукаша)',
+        life: [
+          { y: '10.02.1915', t: 'Народилася (Брянська обл.).' }
+        ],
+        notes: [
+          'Дівоче прізвище — Радченко (походження: Брянська обл.).',
+          'Дружина Артема Федосійовича Лукаша, мати Василя, Станіслава та Володимира Лукашів.'
+        ],
+        search: 'Уточнити точне село/район у Брянській області (історично — Чернігівська губ., Стародубщина або Орловська губ.), щоб шукати метрику народження 10.02.1915.',
+        sources: []
+      },
+      {
+        id: 'anton_m',
+        name: 'Антоній Тихонович Майданюк',
+        sub: '10.07.1923 (РАЦС 24.08), Ягубець – груд. 1950',
+        gen: 4,
+        branch: 'mai',
+        ev: 'doc',
+        avatar: 'photos/avatar_anton.jpg',
+        photos: [
+          { src: 'photos/anton_maidaniuk.jpg', cap: 'Антоній (Антон) Тихонович Майданюк' }
+        ],
+        relation: 'Прадід (рідний батько бабусі)',
+        father: 'tykhon_m',
+        mother: 'oleksandra_m',
+        life: [
+          { y: '10.07.1923', t: 'Народився в с. Ягубець, Христинівський р-н (дата зі свідоцтва про народження; напередодні іменин — Антонія Печерського).' },
+          { y: '24.08.1923', t: 'Зареєстрований у книзі РАЦС с. Ягубець (Акт № 31, DGS 7824100, кадри 52–53): «Майданюк Антін Тихонів», батько — Тихон Яковів (25 р., хлібороб), мати — Сандра Іванова (25 р.); 2-га дитина в родині (1-ша померла).' },
+          { y: '30.11.1949', t: 'Отримав відновлене свідоцтво про народження у Маневицькому райбюро ЗАГС Волинської обл., де проходив військову службу.' },
+          { y: 'груд. 1950', t: 'Помер від туберкульозу, коли доньці Галині було менше року. Похований у с. Сердегівка, Черкаська обл.' }
+        ],
+        notes: [
+          'Рідний батько Галини Віталіївни (при народженні — Галини Антонівни Майданюк).',
+          'Первинний акт народження 1923 р. підтвердив, що батьки Тихон (25 р.) і Сандра (25 р.) мали ще первістка, який помер до серпня 1923 р.'
+        ],
+        search: 'Знайти військову особову справу (1940-ві, можливо МВС/прикордонні війська на Волині) та акт про смерть (грудень 1950).',
+        sources: [
+          { label: 'Скан РАЦС 1923 (лицьова): Акт № 31 від 24.08.1923 (DGS 7824100, кадр 52)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSK-23S8-Y?view=explore&lang=uk&groupId=M9M2-B95' },
+          { label: 'Скан РАЦС 1923 (зворот): Хлібороб, 2-га дитина (DGS 7824100, кадр 53)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSK-23SK-C?view=explore&lang=uk&groupId=M9M2-B95' }
+        ]
+      },
+      {
+        id: 'vatsyk',
+        name: 'Володимир Вацик (?)',
+        sub: 'двоюрідний брат Антона',
+        badge: 'рідня?',
+        badgeMay: true,
+        gen: 4,
+        branch: 'mai',
+        ev: 'fam',
+        sideOf: 'anton_m',
+        relation: 'Двоюрідний брат Антона Майданюка',
+        life: [],
+        notes: ['Згаданий бабусею як двоюрідний брат її рідного батька Антона Майданюка.'],
+        search: 'Прізвище Вацик може підказати регіон походження матері або тітки Антона.',
+        sources: []
+      },
+      {
+        id: 'maria_n',
+        name: 'Марія Василівна Журба',
+        maiden: 'Нещадим',
+        sub: '29.12.1927 – 29.04.2010, Сердегівка',
+        gen: 4,
+        branch: 'nes',
+        ev: 'fam',
+        avatar: 'photos/avatar_maria.jpg',
+        photos: [
+          { src: 'photos/maria_neshchadym.jpg', cap: 'Марія Василівна Нещадим у молодості (зліва)' }
+        ],
+        relation: 'Прабабуся (мати бабусі)',
+        father: 'vasyl_n',
+        mother: 'anna_sh',
+        life: [
+          { y: '29.12.1927', t: 'Народилася в с. Сердегівка, Черкаська обл.' },
+          { y: '≈1949', t: 'Перший шлюб — з Антоном Майданюком.' },
+          { y: '≈1955', t: 'Другий шлюб — з Віталієм Івановичем Журбою.' },
+          { y: '29.04.2010', t: 'Померла, похована у с. Терешки, Черкаська обл.' }
+        ],
+        notes: ['Працювала вчителькою.', 'Мала двох дітей: Галину (1950) та Миколу (1956).'],
+        search: 'Зберегти копії свідоцтв про народження (1927), шлюби та смерть із родинного архіву.',
+        sources: []
+      },
+      {
+        id: 'vitaliy_zh',
+        name: 'Віталій Іванович Журба',
+        sub: '03.09.1931, Сердегівка • вітчим Галини',
+        badge: '2-й чоловік',
+        gen: 4,
+        branch: 'zhu',
+        ev: 'fam',
+        sideOf: 'maria_n',
+        spouseOf: 'maria_n',
+        stepFatherOf: 'halyna_l',
+        linkType: 'step',
+        relation: '2-й чоловік Марії Нещадим (вітчим бабусі Галини)',
+        life: [
+          { y: '03.09.1931', t: 'Народився в с. Сердегівка, Черкаська обл.' }
+        ],
+        notes: [
+          'Другий чоловік Марії Василівни Нещадим.',
+          'Працював у колгоспі, був головою сільради у с. Терешки, перед пенсією — завскладом.',
+          'Удочерив Галину в 5-річному віці; дав їй прізвище Журба й по батькові Віталіївна.',
+          'Його сестра вийшла заміж за військового, який служив у Владивостоку.'
+        ],
+        search: 'За бажанням — погосподарські книги с. Сердегівка й с. Терешки.',
+        sources: []
+      },
+      {
+        id: 'halyna_n',
+        name: 'Галина Василівна Нещадим',
+        sub: 'сестра Марії',
+        badge: 'сестра',
+        gen: 4,
+        branch: 'nes',
+        ev: 'fam',
+        sideOf: 'maria_n',
+        relation: 'Сестра прабабусі Марії',
+        life: [],
+        notes: ['Донька Василія Власовича Нещадима та Анни Тарасівни Шевченко.'],
+        search: 'Уточнити рік народження та прізвище в шлюбі.',
+        sources: []
+      },
+      {
+        id: 'raya_n',
+        name: 'Рая (Раїса) Василівна Нещадим',
+        sub: 'сестра Марії',
+        badge: 'сестра',
+        gen: 4,
+        branch: 'nes',
+        ev: 'fam',
+        sideOf: 'maria_n',
+        relation: 'Сестра прабабусі Марії',
+        life: [],
+        notes: ['Донька Василія Власовича Нещадима та Анни Тарасівни Шевченко.'],
+        search: 'Уточнити рік народження та прізвище в шлюбі.',
+        sources: []
+      },
+      {
+        id: 'volod_n',
+        name: 'Володимир Васильович Нещадим',
+        sub: 'брат Марії',
+        badge: 'брат',
+        gen: 4,
+        branch: 'nes',
+        ev: 'fam',
+        sideOf: 'maria_n',
+        relation: 'Брат прабабусі Марії',
+        life: [],
+        notes: ['Син Василія Власовича Нещадима та Анни Тарасівни Шевченко.'],
+        search: 'Уточнити рік народження.',
+        sources: []
+      },
+
+      // V — Прапрадіди
+      {
+        id: 'semen_i_babii',
+        name: 'Семен Іванович Бабій',
+        sub: 'дід Бориса Бабія (Щербанка?)',
+        gen: 5,
+        branch: 'had',
+        ev: 'fam',
+        father: 'ivan_babii',
+        relation: 'Прапрадід (дід Бориса Бабія)',
+        life: [],
+        notes: ['Чоловік Дарії Іванівни Бабій (1888–1979), батько Олександра Семеновича та Людмили Семенівни Бабіїв.'],
+        search: 'Перевірити метричні книги с. Щербанка / Роздільнянського р-ну (Одеська обл.) на FamilySearch.',
+        sources: []
+      },
+      {
+        id: 'daria_i_babii',
+        name: 'Дарія Іванівна Бабій',
+        maiden: 'невідоме',
+        sub: '1888 – 1979',
+        gen: 5,
+        branch: 'had',
+        ev: 'doc',
+        avatar: 'photos/avatar_daria_babii.jpg',
+        photos: [
+          { src: 'photos/daria_babii_grave_1888_1979.jpg', cap: 'Надгробок Дарії Іванівни Бабій (1888–1979) з портретом' }
+        ],
+        relation: 'Прапрабабуся (бабуся Бориса Бабія)',
+        life: [{ y: '1888–1979', t: 'Прожила 91 рік (дати підтверджені фото надгробка: «Бабий Дарья Ивановна 1888–1979»).' }],
+        notes: ['Дружина Семена Івановича Бабія, мати Олександра та Людмили Бабіїв.'],
+        search: 'Уточнити дівоче прізвище та місце народження.',
+        sources: [
+          { label: 'Фото надгробка: Бабій Дарія Іванівна (1888–1979)', url: 'photos/daria_babii_grave_1888_1979.jpg' }
+        ]
+      },
+      {
+        id: 'vasyl_had',
+        name: 'Василь Гадевич',
+        sub: 'с. Папортно (за по батькові)',
+        gen: 5,
+        branch: 'had',
+        ev: 'fam',
+        pat: true,
+        linkType: 'dot',
+        relation: 'Прапрадід (батько Михайла Васильовича Гадевича)',
+        life: [],
+        notes: ['Відомий за по батькові сина Михайла Васильовича Гадевича.'],
+        search: 'Шукати в метриках с. Папортно (Paportno, Польща).',
+        sources: []
+      },
+      {
+        id: 'fedosii_l',
+        name: 'Федосій [Лукаш?]',
+        sub: 'репресований • прізвище могло бути іншим',
+        gen: 5,
+        branch: 'luk',
+        ev: 'fam',
+        pat: true,
+        linkType: 'dot',
+        relation: 'Прапрадід (батько Артема Федосійовича)',
+        life: [
+          { y: '1920–1930-ті', t: 'Був репресований (зі слів родини). Ймовірно, саме через це його син Артем змінив прізвище на «Лукаш».' }
+        ],
+        notes: [
+          'Батько Артема Федосійовича Лукаша (1905 р.н.).',
+          'Був репресований; справжнє (первісне) прізвище до зміни сином на «Лукаш» ще потрібно встановити.'
+        ],
+        search: 'Щойно стане відоме справжнє прізвище — перевірити бази «Реабілітовані історією» / OpenList і подати запит до ГДА СБУ (слідча справа часто містить анкету, склад сім’ї, село народження й фото!).',
+        sources: []
+      },
+      {
+        id: 'ivan_radchenko',
+        name: 'Іван Радченко',
+        sub: 'Брянська обл. (за по батькові)',
+        gen: 5,
+        branch: 'luk',
+        ev: 'fam',
+        pat: true,
+        linkType: 'dot',
+        relation: 'Прапрадід (батько Тетяни Іванівни Радченко)',
+        life: [],
+        notes: ['Батько Тетяни Іванівни Радченко (10.02.1915, Брянська обл.).'],
+        search: 'Уточнити по батькові, село народження в Брянській обл. та ім’я дружини.',
+        sources: []
+      },
+      {
+        id: 'tykhon_m',
+        name: 'Тихон Якович Майданюк',
+        sub: '18.06.1898, Ягубець • зник у ДСВ',
+        gen: 5,
+        branch: 'mai',
+        ev: 'doc',
+        father: 'yakiv_m',
+        mother: 'ahafia_h',
+        relation: 'Прапрадід (батько Антонія Майданюка)',
+        life: [
+          { y: '18.06.1898', t: 'Народився в с. Обозівка-Ягубець (хрещений 29.06.1898, запис № 18; DGS 7807891, кадр 56). Батьки: селянин Іаков Кузьмов Майданюк та Агафія Герасимова.' },
+          { y: '10.07.1923', t: 'Записаний у свідоцтві про народження сина Антонія (с. Ягубець, Христинівський р-н; українець).' },
+          { y: '21.03.1929', t: 'На полі метрики 1898 р. є позначка: «выдана метрическая справка 21/III 1929 г. № 445».' },
+          { y: '1941–1945', t: 'Зник безвісти під час Другої світової війни (зі слів родини).' }
+        ],
+        notes: [
+          'Підтверджений сканом народження 1898 р. та оригіналом свідоцтва сина 1949 р.',
+          'Хрещені: Климентій Ігнатієв Шатний та Ірина Степанова (дружина Димитрія Майданюка).',
+          'Рідні брат і сестри (від Агафії Герасимової): Максим (15.08.1904), Анна (04.02.1907), Дарія (14.03.1912).'
+        ],
+        search: 'Знайти шлюб із Олександрою Іванівною на неіндексованих сканах 1915–1922 рр. (DGS 7821763/7821764) і перевірити друковану Книгу Пам’яті Христинівського р-ну.',
+        sources: [
+          { label: 'Скан: Народження 18.06.1898 (DGS 7807891, кадр 56, № 18)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHY-DBVK?lang=uk' },
+          { label: 'Скан РАЦС 1923: Народження сина Антіна (DGS 7824100, кадр 52)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSK-23S8-Y?view=explore&lang=uk&groupId=M9M2-B95' }
+        ]
+      },
+      {
+        id: 'tykhon_sib_maksym',
+        name: 'Максим Якович Майданюк',
+        sub: '15.08.1904, Ягубець',
+        badge: 'брат',
+        gen: 5,
+        branch: 'mai',
+        ev: 'mix',
+        sideOf: 'tykhon_m',
+        relation: 'Рідний брат Тихона Яковича',
+        life: [{ y: '15.08.1904', t: 'Народився в с. Обозівка-Ягубець (DGS 7807891).' }],
+        notes: ['Син Якова Кузьмова Майданюка та Агафії Герасимової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 15.08.1904', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHY-4NWN?lang=uk' }]
+      },
+      {
+        id: 'tykhon_sib_anna',
+        name: 'Анна Яківна Майданюк',
+        sub: '04.02.1907, Ягубець',
+        badge: 'сестра',
+        gen: 5,
+        branch: 'mai',
+        ev: 'mix',
+        sideOf: 'tykhon_m',
+        relation: 'Рідна сестра Тихона Яковича',
+        life: [{ y: '04.02.1907', t: 'Народилася в с. Обозівка-Ягубець (DGS 7807954, кадр 75).' }],
+        notes: ['Донька Якова Кузьмова Майданюка та Агафії Герасимової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 04.02.1907', url: 'https://www.familysearch.org/ark:/61903/1:1:6XH5-LMNQ?lang=uk' }]
+      },
+      {
+        id: 'tykhon_sib_daria',
+        name: 'Дарія Яківна Майданюк',
+        sub: '14.03.1912, Ягубець',
+        badge: 'сестра',
+        gen: 5,
+        branch: 'mai',
+        ev: 'mix',
+        sideOf: 'tykhon_m',
+        relation: 'Рідна сестра Тихона Яковича',
+        life: [{ y: '14.03.1912', t: 'Народилася в с. Обозівка-Ягубець (DGS 7821763).' }],
+        notes: ['Донька Якова Кузьмова Майданюка та Агафії Герасимової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 14.03.1912', url: 'https://www.familysearch.org/ark:/61903/1:1:6VTN-M22G?lang=uk' }]
+      },
+      {
+        id: 'tykhon_hsib_maria',
+        name: 'Марія Яківна Майданюк',
+        sub: '25.06.1882, Ягубець',
+        badge: 'зведена сестра',
+        gen: 5,
+        branch: 'mai',
+        ev: 'mix',
+        sideOf: 'tykhon_m',
+        relation: 'Зведена сестра Тихона (від 1-го шлюбу батька з Улитою Василівною)',
+        life: [{ y: '25.06.1882', t: 'Народилася в с. Обозівка-Ягубець (DGS 7807890).' }],
+        notes: ['Донька Якова Кузьмова Майданюка та його 1-ї дружини Улити Василівни.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 25.06.1882 (6XH1-ZWCS)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XH1-ZWCS?lang=uk' }]
+      },
+      {
+        id: 'tykhon_hsib_petro',
+        name: 'Петро Якович Майданюк',
+        sub: '22.08.1886 – 18.11.1886, Ягубець',
+        badge: 'зведений брат',
+        gen: 5,
+        branch: 'mai',
+        ev: 'mix',
+        sideOf: 'tykhon_m',
+        relation: 'Зведений брат Тихона (від 1-го шлюбу батька)',
+        life: [{ y: '22.08.1886', t: 'Народився в с. Обозівка-Ягубець; помер немовлям 18.11.1886.' }],
+        notes: ['Син Якова Кузьмова Майданюка та Улити Василівни.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 22.08.1886 (6XHT-RL54)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHT-RL54?lang=uk' }]
+      },
+      {
+        id: 'tykhon_hsib_marfa',
+        name: 'Марфа Яківна Майданюк',
+        sub: '01.10.1887, Ягубець',
+        badge: 'зведена сестра',
+        gen: 5,
+        branch: 'mai',
+        ev: 'mix',
+        sideOf: 'tykhon_m',
+        relation: 'Зведена сестра Тихона (від 1-го шлюбу батька)',
+        life: [{ y: '01.10.1887', t: 'Народилася в с. Обозівка-Ягубець (DGS 7807890).' }],
+        notes: ['Донька Якова Кузьмова Майданюка та Улити (Устини) Василівни.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 01.10.1887 (6XHT-5HJN)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHT-5HJN?lang=uk' }]
+      },
+      {
+        id: 'tykhon_hsib_pelahia',
+        name: 'Пелагія Яківна Майданюк',
+        sub: '17.10.1890 – 1893, Ягубець',
+        badge: 'зведена сестра',
+        gen: 5,
+        branch: 'mai',
+        ev: 'mix',
+        sideOf: 'tykhon_m',
+        relation: 'Зведена сестра Тихона (від 1-го шлюбу батька)',
+        life: [{ y: '17.10.1890', t: 'Народилася в с. Обозівка-Ягубець; померла у 1893 р.' }],
+        notes: ['Донька Якова Кузьмова Майданюка та Улити Василівни.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 17.10.1890 (6XHT-JLLV)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHT-JLLV?lang=uk' }]
+      },
+      {
+        id: 'oleksandra_m',
+        name: 'Олександра (Сандра) Іванівна Майданюк',
+        maiden: 'невідоме',
+        sub: '≈1898, с. Ягубець',
+        gen: 5,
+        branch: 'mai',
+        ev: 'doc',
+        relation: 'Прапрабабуся (мати Антонія Майданюка)',
+        life: [
+          { y: '≈1898', t: 'Орієнтовний рік народження (у первинному акті народження сина 24.08.1923 вказано вік 25 років).' },
+          { y: '24.08.1923', t: 'Записана як «Майданюк Сандра Іванова» (25 р., с. Ягубець) — Антін був її 2-ю дитиною (1-ша померла раніше).' }
+        ],
+        notes: [
+          'Підтверджена первинним актом народження сина 24.08.1923 (DGS 7824100, кадри 52–53) та його відновленим свідоцтвом 1949 р.',
+          'У метриках шлюбів с. Обозівка-Ягубець за 1916–1919 рр. їхнього шлюбу немає — ймовірно, одружилися у 1920–1921 рр. (книги РАЦС за ці роки відсутні на FamilySearch) або в парафії нареченої.'
+        ],
+        search: 'Запит у ДАЧО по книзі РАЦС шлюбів с. Ягубець за 1920–1921 рр. (або пошук її народження ~1898 у сусідніх селах).',
+        sources: [
+          { label: 'Скан РАЦС 1923 (лицьова): Акт № 31 сина Антіна (DGS 7824100, кадр 52)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSK-23S8-Y?view=explore&lang=uk&groupId=M9M2-B95' },
+          { label: 'Скан РАЦС 1923 (зворот): DGS 7824100, кадр 53', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSK-23SK-C?view=explore&lang=uk&groupId=M9M2-B95' }
+        ]
+      },
+      {
+        id: 'vasyl_n',
+        name: 'Василій Власович Нещадим',
+        sub: '30.04.1908 – трав. 1986, Сердегівка',
+        gen: 5,
+        branch: 'nes',
+        ev: 'doc',
+        photos: [
+          { src: 'photos/vasyl_neshchadym_award_1944.jpg', cap: 'Наказ № 020/н від 31.08.1944 про нагородження медаллю «За відвагу» (пункт 4)' }
+        ],
+        relation: 'Прапрадід (батько Марії)',
+        father: 'vlas_n',
+        mother: 'domnykia_f',
+        life: [
+          { y: '30.04.1908', t: 'Народився в с. Сердегівка (хрещений 01.05.1908 у Різдво-Богородицькій церкві, запис № 10). Підтверджено за двома сканами оригіналів (DGS 7811312 кадр 11 та DGS 7811015 кадр 183).' },
+          { y: '1941–1945', t: 'Призваний у 1941 р.; старший сержант, командир мінометного розрахунку 1-ї мінометної роти (1228 сп 113 сд, 3-й Український фронт). Пройшов усю війну без жодного поранення (Одеса, Хаджибейський лиман, Молдова, Європа до кінця війни).' },
+          { y: '22.08.1944', t: 'Нагороджений медаллю «За відвагу» (Наказ № 020/н від 31.08.1944, п. 4): «В бою за село Урсоя Бендерского района Молдавской ССР 22.08.44 г. т. Нещадым меткой стрельбой уничтожил группу немецких солдат».' },
+          { y: '06.04.1985', t: 'Ймовірно нагороджений ювілейним орденом Вітчизняної війни II ступеня (у картці по м. Шпола 1908 р.н. по батькові помилково записано як «Владимирович»).' },
+          { y: 'трав. 1986', t: 'Помер.' }
+        ],
+        notes: [
+          'Батьки за сканом: «Села Сердеговки крестьянинъ Власій Ѳеодоровъ Нещадимъ и его законная жена Домникія Ѳеодорова, оба православнаго вѣроисповѣданія».',
+          'Хрещені (куми): Андрій Георгієв Шевченко та Лідія Никифорова (дружина Авксентія Журби).',
+          'Перед війною деякий час із дружиною Анною проживав на Житомирщині (у нагородному листі 1944 р. місцем призову вказано Алапаєвський РВК Свердловської обл. — потребує уточнення).'
+        ],
+        search: 'Знайти шлюб батьків (Власія й Домникії) на неіндексованих сканах ~1904–1905 рр. (DGS 7811015).',
+        sources: [
+          { label: 'Скан: Народження 30.04.1908 (DGS 7811312, кадр 11, № 10)', url: 'https://www.familysearch.org/ark:/61903/1:1:6VT8-R6D9?lang=uk' },
+          { label: 'Скан (дубль): Народження 30.04.1908 (DGS 7811015, кадр 183, № 10)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCS-7V8W?lang=uk' },
+          { label: 'ЦАМО / poisk.re: Облікова картка нагороджень (1908, с. Сердегівка, ст. сержант)', url: 'https://poisk.re/awards/cards/1276709193' },
+          { label: 'ЦАМО / poisk.re: Медаль «За відвагу» (22.08.1944, 1228 сп 113 сд 3 УкрФ)', url: 'https://poisk.re/awards/25612738' },
+          { label: 'ЦАМО / poisk.re: Ювілейний орден Вітчизняної війни II ст. (06.04.1985, ймовірно)', url: 'https://poisk.re/awards/anniversaries/1512888429' }
+        ]
+      },
+      {
+        id: 'ioann_n',
+        name: 'Іоанн Власович Нещадим',
+        sub: '01.02.1920 – 1932/33 (?), Голодомор',
+        badge: 'брат',
+        gen: 5,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vasyl_n',
+        relation: 'Молодший брат Василія Нещадима',
+        life: [
+          { y: '01.02.1920', t: 'Народився в с. Сердегівка (індекс FS, DGS 7821810).' },
+          { y: '1932–1933', t: 'У віці 12–13 років (збігається зі спогадом бабусі про 11–12-річного брата діда) не дійшов додому з колгоспної їдальні — трагічно загинув під час Голодомору.' }
+        ],
+        notes: ['Наймолодший знайдений брат Василія Власовича.'],
+        search: 'Перевірити скан народження 01.02.1920 (DGS 7821810).',
+        sources: [
+          { label: 'FamilySearch: Народження 01.02.1920 (DGS 7821810)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCQ-CHRL?lang=uk' }
+        ]
+      },
+      {
+        id: 'maria_vl_n',
+        name: 'Марія Власівна Нещадим',
+        sub: '07.06.1906 – 27.10.1907, Сердегівка',
+        badge: 'сестра',
+        gen: 5,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vasyl_n',
+        relation: 'Старша сестра Василія Нещадима',
+        life: [
+          { y: '07.06.1906', t: 'Народилася в с. Сердегівка (DGS 7811015).' },
+          { y: '27.10.1907', t: 'Померла немовлям.' }
+        ],
+        notes: ['Донька Власія Феодорова Нещадима та Домникії Феодорової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 07.06.1906', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCS-FL4B?lang=uk' }]
+      },
+      {
+        id: 'mykolai_vl_n',
+        name: 'Миколай Власович Нещадим',
+        sub: '27.07.1909, Сердегівка',
+        badge: 'брат',
+        gen: 5,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vasyl_n',
+        relation: 'Брат Василія Нещадима',
+        life: [{ y: '27.07.1909', t: 'Народився в с. Сердегівка (DGS 7811312).' }],
+        notes: ['Син Власія Феодорова Нещадима та Домникії Феодорової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 27.07.1909', url: 'https://www.familysearch.org/ark:/61903/1:1:6VT8-48PT?lang=uk' }]
+      },
+      {
+        id: 'avksentii_vl_n',
+        name: 'Авксентій Власович Нещадим',
+        sub: '13.12.1912 – 26.04.1914, Сердегівка',
+        badge: 'брат',
+        gen: 5,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vasyl_n',
+        relation: 'Брат Василія Нещадима',
+        life: [
+          { y: '13.12.1912', t: 'Народився в с. Сердегівка (DGS 7811312).' },
+          { y: '26.04.1914', t: 'Помер у дитинстві.' }
+        ],
+        notes: ['Син Власія Феодорова Нещадима та Домникії Феодорової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 13.12.1912', url: 'https://www.familysearch.org/ark:/61903/1:1:6VT8-XYHZ?lang=uk' }]
+      },
+      {
+        id: 'akylyna_vl_n',
+        name: 'Акилина Власівна Нещадим',
+        sub: '11.06.1916, Сердегівка',
+        badge: 'сестра',
+        gen: 5,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vasyl_n',
+        relation: 'Сестра Василія Нещадима',
+        life: [{ y: '11.06.1916', t: 'Народилася в с. Сердегівка (DGS 7821811).' }],
+        notes: ['Донька Власія Феодорова Нещадима та Домникії Феодорової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 11.06.1916', url: 'https://www.familysearch.org/ark:/61903/1:1:6VTN-SS1B?lang=uk' }]
+      },
+      {
+        id: 'evfrosynia_vl_n',
+        name: 'Євфросинія Власівна Нещадим',
+        sub: '21.08.1917, Сердегівка',
+        badge: 'сестра',
+        gen: 5,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vasyl_n',
+        relation: 'Сестра Василія Нещадима',
+        life: [{ y: '21.08.1917', t: 'Народилася в с. Сердегівка (DGS 7821811).' }],
+        notes: ['Донька Власія Феодорова Нещадима та Домникії Феодорової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 21.08.1917', url: 'https://www.familysearch.org/ark:/61903/1:1:6VTF-J74D?lang=uk' }]
+      },
+      {
+        id: 'anna_sh',
+        name: 'Анна Тарасівна Нещадим',
+        maiden: 'Шевченко',
+        sub: '16.11.1906 – 1989, Сердегівка',
+        gen: 5,
+        branch: 'she',
+        ev: 'doc',
+        relation: 'Прапрабабуся (мати Марії, у шл. Нещадим)',
+        father: 'taras_sh',
+        mother: 'daria_n',
+        life: [
+          { y: '16.11.1906', t: 'Народилася в с. Сердегівка (хрещена 17.11.1906, запис № 19; DGS 7811015, кадр 102). В індексі помилково вказано жовтень — на скані чітко «Ноябрь».' },
+          { y: '1926, 1966, 1988', t: 'На лівому полі скану є позначки про видачу свідоцтв (зокрема 21.06.1988 — за рік до смерті!).' },
+          { y: '1989', t: 'Померла.' }
+        ],
+        notes: [
+          'Батьки за сканом: «Села Сердеговки крестьянинъ Тарасій Симеоновъ Шевченко и его законная жена Дарія Никитина».',
+          'Хрещені (куми): Авксентій Ісаакієв Журба та Олександра Симеонова (ймовірно, сестра батька Тарасія Симеонова), дружина Миколи Димнева.',
+          'У шлюбі — Нещадим.'
+        ],
+        search: 'Знайти шлюб батьків (Тарасія й Дарії) на неіндексованих сканах ~1898–1903 рр.',
+        sources: [
+          { label: 'Скан: Народження 16.11.1906 (DGS 7811015, кадр 102, № 19)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCS-CN1J?lang=uk' }
+        ]
+      },
+      {
+        id: 'savva_sh',
+        name: 'Савва Тарасович Шевченко',
+        sub: '12.01.1904 – репр. 1937, Сердегівка',
+        badge: 'брат',
+        gen: 5,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'anna_sh',
+        relation: 'Старший брат Анни Тарасівни',
+        life: [
+          { y: '12.01.1904', t: 'Народився і хрещений того ж дня в с. Сердегівка (запис № 3; DGS 7811015, кадр 50).' },
+          { y: '1937', t: 'Репресований радянською владою.' }
+        ],
+        notes: [
+          'Хрещені за сканом: звенигородський міщанин Георгій Петров Гордачевський та селянка Гликерія Григорієва Волошинова.'
+        ],
+        search: 'Підготовлено офіційний запит до ГДА СБУ, ДАЧО та ДАКО по слідчій справі 1937 р.',
+        sources: [
+          { label: 'Скан: Народження 12.01.1904 (DGS 7811015, кадр 50, № 3)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCS-7V3M?lang=uk' }
+        ]
+      },
+      {
+        id: 'pavel_sh',
+        name: 'Павел Тарасович Шевченко',
+        sub: '12.01.1912 – 13.01.1912 (1 день), Сердегівка',
+        badge: 'брат',
+        gen: 5,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'anna_sh',
+        relation: 'Молодший брат Анни Тарасівни',
+        life: [
+          { y: '13.01.1912', t: 'Помер у віці 1 дня в с. Сердегівка (похований 14.01.1912, № 1; DGS 007811312 Sub2, кадр 146). Причина смерті: «Слабымъ рожденъ» (слабким народжений / вроджена слабкість).' }
+        ],
+        notes: [
+          'Син Тарасія Симеонова Шевченка та Дарії Никитини.',
+          'Через 6 тижнів на тій же сторінці метрики (кадр 146) записана смерть його матері Дарії від водянки — ймовірно, ускладнення вагітності й пологів.'
+        ],
+        search: '',
+        sources: [
+          { label: 'Скан: Смерть 13.01.1912, 1 день (DGS 007811312, кадр 146, № 1)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9T-GSQL-N?view=explore&action=view&lang=uk&groupId=M95W-D3K' }
+        ]
+      },
+
+      // VI — Прапрапрадіди
+      {
+        id: 'ivan_babii',
+        name: 'Іван Бабій',
+        sub: 'відоме лише ім’я (за по батькові)',
+        gen: 6,
+        branch: 'had',
+        ev: 'fam',
+        pat: true,
+        linkType: 'dot',
+        relation: 'Прапрапрадід (батько Семена Івановича Бабія)',
+        life: [],
+        notes: ['Відомий за по батькові сина Семена Івановича Бабія.'],
+        search: '',
+        sources: []
+      },
+      {
+        id: 'yakiv_m',
+        name: 'Яків Кузьмов Майданюк',
+        sub: '09.10.1853, Ягубець',
+        gen: 6,
+        branch: 'mai',
+        ev: 'doc',
+        father: 'kuzma_m',
+        mother: 'kateryna_p',
+        relation: 'Прапрапрадід (батько Тихона Майданюка)',
+        life: [
+          { y: '09.10.1853', t: 'Народився в с. Обозівка-Ягубець (хрещений 18.10.1853, запис № 23; DGS 7807885, кадр 57). Батько записаний як «отпущенный по билету солдатъ».' },
+          { y: '1882–1890', t: 'У 1-му шлюбі з Улитою (Устиною) Василівною народилися Марія (1882), Петро (1886), Марфа (1887), Пелагія (1890).' },
+          { y: '1898–1912', t: 'У 2-му шлюбі з Агафією Герасимовою народилися Тихон (1898), Максим (1904), Анна (1907), Дарія (1912).' }
+        ],
+        notes: [
+          'Син Кузьми (Косми) Лукіанова Майданюка та Катерини Євдокимової.',
+          'Хрещені: Климент Феодоров Галамакій(?) та Домникія Іванова (дружина Ласовенка).'
+        ],
+        search: 'Шукати шлюб із Агафією Герасимовою (~1891–1897) у дублікатах ЦДІАК Ф. 127 оп. 1012.',
+        sources: [
+          { label: 'Скан: Народження 09.10.1853 (DGS 7807885, кадр 57, № 23)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHT-5297?lang=uk' }
+        ]
+      },
+      {
+        id: 'ahafia_h',
+        name: 'Агафія Герасимова Майданюк',
+        maiden: 'невідоме',
+        sub: 'с. Ягубець • 2-га дружина Якова',
+        gen: 6,
+        branch: 'mai',
+        ev: 'doc',
+        relation: 'Прапрапрабабуся (мати Тихона)',
+        life: [],
+        notes: ['Мати Тихона (1898), Максима (1904), Анни (1907) та Дарії (1912) Майданюків. Підтверджена за сканом 1898 р.'],
+        search: 'Шукати 2-й шлюб Якова з Агафією (~1891–1897) у дублікатах ЦДІАК Ф. 127 оп. 1012.',
+        sources: [
+          { label: 'Скан: Народження сина Тихона (18.06.1898)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHY-DBVK?lang=uk' }
+        ]
+      },
+      {
+        id: 'martynian_m',
+        name: 'Мартиніан Кузьмин Майданюк',
+        sub: '13.02.1844 – 08.03.1850, Ягубець',
+        badge: 'брат',
+        gen: 6,
+        branch: 'mai',
+        ev: 'doc',
+        sideOf: 'yakiv_m',
+        relation: 'Старший брат Якова Кузьмова Майданюка',
+        life: [
+          { y: '13.02.1844', t: 'Народився в с. Обозівка-Ягубець (DGS 4471130, кадр 473, № 2).' },
+          { y: '08.03.1850', t: 'Помер у віці 6 років.' }
+        ],
+        notes: ['Син Кузьми Лукіанова Майданюка та Катерини Євдокимової.'],
+        search: '',
+        sources: [{ label: 'Скан: Народження 13.02.1844 (DGS 4471130)', url: 'https://www.familysearch.org/ark:/61903/1:1:KXPB-11V?lang=uk' }]
+      },
+      {
+        id: 'vlas_n',
+        name: 'Власій Феодоров Нещадим',
+        sub: '13.02.1882, Сердегівка',
+        gen: 6,
+        branch: 'nes',
+        ev: 'doc',
+        relation: 'Прапрапрадід (батько Василія)',
+        father: 'feodor_n',
+        mother: 'evdokia_s',
+        life: [
+          { y: '13.02.1882', t: 'Народився в с. Сердегівка (хрещений 14.02.1882, запис № 2; DGS 7808218, кадр 35).' },
+          { y: '1906–1920', t: 'У шлюбі з Домникією Феодоровою народилося щонайменше 7 дітей.' }
+        ],
+        notes: [
+          'Батьки за сканом: «Села Сердеговки крестьянинъ собственникъ Ѳеодоръ Ѳеодоровъ Нещадимъ и его законная жена Евдокія Саввова».',
+          'Хрещені: селянин-власник Іван Леонтієв Нещадим (можливий брат Петра Леонтійовича Нещадима — батька акторки Рити й академіка Марка Нещадименків!) та Катерина Константинова, дружина Петра Притули.'
+        ],
+        search: 'Переглянути неіндексовані скани шлюбів ~1904–1905 рр. (DGS 7811015), щоб дізнатися дівоче прізвище Домникії.',
+        sources: [
+          { label: 'Скан: Народження 13.02.1882 (DGS 7808218, кадр 35, № 2)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCM-QFTV?lang=uk' }
+        ]
+      },
+      {
+        id: 'stefanyda_f_n',
+        name: 'Стефанида Феодорівна Нещадим',
+        sub: '17.11.1876 – 11.10.1877, Сердегівка',
+        badge: 'сестра',
+        gen: 6,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vlas_n',
+        relation: 'Старша сестра Власія Нещадима',
+        life: [{ y: '17.11.1876', t: 'Народилася в с. Сердегівка; померла 11.10.1877.' }],
+        notes: ['Донька Феодора Феодорова Нещадима та Євдокії Саввової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 17.11.1876', url: 'https://www.familysearch.org/ark:/61903/1:1:6XC9-9THT?lang=uk' }]
+      },
+      {
+        id: 'avksentii_f_n',
+        name: 'Авксентій Феодоров Нещадим',
+        sub: '14.02.1878 – 21.09.1879, Сердегівка',
+        badge: 'брат',
+        gen: 6,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vlas_n',
+        relation: 'Старший брат Власія Нещадима',
+        life: [{ y: '14.02.1878', t: 'Народився в с. Сердегівка; помер 21.09.1879.' }],
+        notes: ['Син Феодора Феодорова Нещадима та Євдокії Саввової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 14.02.1878', url: 'https://www.familysearch.org/ark:/61903/1:1:6XC9-QGFH?lang=uk' }]
+      },
+      {
+        id: 'akelyna_f_n',
+        name: 'Акелина Феодорівна Нещадим',
+        sub: '12.06.1883, Сердегівка',
+        badge: 'сестра',
+        gen: 6,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vlas_n',
+        relation: 'Молодша сестра Власія Нещадима',
+        life: [{ y: '12.06.1883', t: 'Народилася в с. Сердегівка (DGS 7808218).' }],
+        notes: ['Донька Феодора Феодорова Нещадима та Євдокії Саввової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 12.06.1883', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCM-H7F4?lang=uk' }]
+      },
+      {
+        id: 'isaakii_f_n',
+        name: 'Ісаакій Феодоров Нещадим',
+        sub: '30.05.1884 – 01.12.1886, Сердегівка',
+        badge: 'брат',
+        gen: 6,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'vlas_n',
+        relation: 'Молодший брат Власія Нещадима',
+        life: [{ y: '30.05.1884', t: 'Народився в с. Сердегівка; помер 01.12.1886.' }],
+        notes: ['Син Феодора Феодорова Нещадима та Євдокії Саввової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 30.05.1884', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCM-4R15?lang=uk' }]
+      },
+      {
+        id: 'domnykia_f',
+        name: 'Домникія Феодорова Нещадим',
+        maiden: 'невідоме',
+        sub: '≈1880-ті, Сердегівка',
+        gen: 6,
+        branch: 'nes',
+        ev: 'doc',
+        relation: 'Прапрапрабабуся (мати Василія)',
+        life: [],
+        notes: ['Дружина Власія Феодорова Нещадима, мати 7 дітей у с. Сердегівка. Підтверджена за сканом народження сина Василія (1908).'],
+        search: 'Переглянути неіндексовані скани шлюбів с. Сердегівка 1900–1905 рр. (DGS 7811015, 7811021).',
+        sources: [
+          { label: 'Скан: Народження сина Василія (30.04.1908)', url: 'https://www.familysearch.org/ark:/61903/1:1:6VT8-R6D9?lang=uk' }
+        ]
+      },
+      {
+        id: 'taras_sh',
+        name: 'Тарасій Симеонов Шевченко',
+        sub: '07.04.1876, Сердегівка',
+        gen: 6,
+        branch: 'she',
+        ev: 'doc',
+        relation: 'Прапрапрадід (батько Анни й Савви)',
+        father: 'symeon_sh',
+        mother: 'vassa_t',
+        life: [
+          { y: '07.04.1876', t: 'Народився в с. Сердегівка (підтверджено сканом DGS 7808047, кадр 42).' },
+          { y: '1904–1912', t: 'Підтверджений сканами метрик с. Сердегівка як селянин, батько Савви (1904), Анни (1906) і Павла (1912).' }
+        ],
+        notes: [
+          'Син Симеона Михайлова Шевченка та його 2-ї дружини Васси Тимофієвої.',
+          'Рідні брат і сестра: Іаков (1872–1874) та Параскева (1881); зведені (від 1-го шлюбу батька): Надежда (1852), Марфа (1854), Феодор, ймовірно Олександра Симеонова (хрещена Анни у 1906 р.).'
+        ],
+        search: 'Переглянути неіндексовані скани шлюбів ~1898–1903 рр. для дівочого прізвища Дарії Никитиної.',
+        sources: [
+          { label: 'Скан: Народження 07.04.1876 (DGS 7808047, кадр 42)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XC9-31PW?lang=uk' },
+          { label: 'Скан: Народження доньки Анни (16.11.1906)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCS-CN1J?lang=uk' }
+        ]
+      },
+      {
+        id: 'iakov_s_sh',
+        name: 'Іаков Симеонов Шевченко',
+        sub: '29.08.1872 – 04.04.1874, Сердегівка',
+        badge: 'брат',
+        gen: 6,
+        branch: 'she',
+        ev: 'mix',
+        sideOf: 'taras_sh',
+        relation: 'Рідний брат Тарасія Шевченка',
+        life: [{ y: '29.08.1872', t: 'Народився в с. Сердегівка; помер 04.04.1874.' }],
+        notes: ['Син Симеона Михайлова Шевченка та Васси Тимофієвої.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 29.08.1872', url: 'https://www.familysearch.org/ark:/61903/1:1:6XC9-4VK6?lang=uk' }]
+      },
+      {
+        id: 'paraskeva_s_sh',
+        name: 'Параскева Симеонівна Шевченко',
+        sub: '28.10.1881, Сердегівка',
+        badge: 'сестра',
+        gen: 6,
+        branch: 'she',
+        ev: 'mix',
+        sideOf: 'taras_sh',
+        relation: 'Рідна сестра Тарасія Шевченка',
+        life: [{ y: '28.10.1881', t: 'Народилася в с. Сердегівка (DGS 7808218).' }],
+        notes: ['Донька Симеона Михайлова Шевченка та Васси Тимофієвої.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 28.10.1881', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCM-71GJ?lang=uk' }]
+      },
+      {
+        id: 'nadezhda_s_sh',
+        name: 'Надежда Симеонівна Шевченко',
+        sub: '17.09.1852, Сердегівка',
+        badge: 'зведена сестра',
+        gen: 6,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'taras_sh',
+        relation: 'Зведена сестра Тарасія (від 1-го шлюбу Симеона з Єфимією Марковою)',
+        life: [{ y: '17.09.1852', t: 'Хрещена в с. Сердегівка (скан DGS 4499045, кадр 389).' }],
+        notes: ['Донька Симеона Михайлова Шевченка та його 1-ї дружини Єфимії Маркової.'],
+        search: '',
+        sources: [{ label: 'Скан: Хрещення 17.09.1852', url: 'https://www.familysearch.org/ark:/61903/1:1:Q2QN-PR9F?lang=uk' }]
+      },
+      {
+        id: 'marfa_s_sh',
+        name: 'Марфа Симеонівна Шевченко',
+        sub: '01.09.1854, Сердегівка',
+        badge: 'зведена сестра',
+        gen: 6,
+        branch: 'she',
+        ev: 'mix',
+        sideOf: 'taras_sh',
+        relation: 'Зведена сестра Тарасія (від 1-го шлюбу Симеона)',
+        life: [{ y: '01.09.1854', t: 'Народилася 01.09.1854.' }],
+        notes: ['Донька Симеона Михайлова Шевченка та Єфимії Маркової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 01.09.1854', url: 'https://www.familysearch.org/ark:/61903/1:1:Q2QJ-VSLL?lang=uk' }]
+      },
+      {
+        id: 'oleksandra_s_sh',
+        name: 'Олександра Симеонівна Шевченко',
+        sub: 'хрещена Анни (1906), дружина М. Димнева',
+        badge: 'сестра?',
+        badgeMay: true,
+        gen: 6,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'taras_sh',
+        relation: 'Ймовірна сестра Тарасія Симеонова Шевченка',
+        life: [{ y: '17.11.1906', t: 'Хрещена мати Анни Тарасівни Шевченко в с. Сердегівка (DGS 7811015, кадр 102).' }],
+        notes: ['Спільне по батькові «Симеонова» з Тарасієм Симеоновим; у шлюбі — дружина Миколи Димнева.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Хрещена Анни 17.11.1906 (DGS 7811015, кадр 102)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCS-CN1J?lang=uk' }
+        ]
+      },
+      {
+        id: 'feofan_s_sh',
+        name: 'Феофан Симеонов Шевченко',
+        sub: '≈1863, Сердегівка',
+        badge: 'брат',
+        gen: 6,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'taras_sh',
+        relation: 'Старший рідний брат Тарасія Шевченка',
+        life: [{ y: '1864–1866', t: 'Записаний у сповідних розписах с. Сердегівка (1 р. у 1864, 3 р. у 1866; DGS 109508658, кадр 1154).' }],
+        notes: ['Син Симеона Михайлова Шевченка та Васси Тимофієвої Печекої.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1864 р. (DGS 109508658, кадр 1154)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QHK-3Q8F-D938-V?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX4ML-PBZH&action=view&lang=uk' }
+        ]
+      },
+      {
+        id: 'kharytyna_s_sh',
+        name: 'Харитина Симеонівна Шевченко',
+        sub: '≈1858, Сердегівка',
+        badge: 'зведена сестра',
+        gen: 6,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'taras_sh',
+        relation: 'Зведена сестра Тарасія (від 1-го шлюбу Симеона з Єфимією Марковою)',
+        life: [{ y: '1862–1866', t: 'Записана у сповідних розписах с. Сердегівка (4 р. у 1862, 6 у 1864, 8 у 1866).' }],
+        notes: ['Донька Симеона Михайлова Шевченка та Єфимії Маркової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1862 р. (DGS 109549484, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QHV-7Q8L-7LFN?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AXQGS-WHQ6&action=view&lang=uk' }
+        ]
+      },
+      {
+        id: 'nykyta_v_pechekii',
+        name: 'Никита (син Васси Печекої)',
+        sub: '27.05.1860 – 28.06.1860, Надточаївка',
+        badge: 'брат по матері',
+        gen: 6,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'taras_sh',
+        relation: 'Старший брат Тарасія по матері (позашлюбний син Васси до шлюбу)',
+        life: [
+          { y: '27.05.1860', t: 'Народився в с. Надточаївка (хрещений 28.05.1860, № 10; ЦДІАК Ф. 127 о. 1012 д. 3327, DGS 004546073, кадр 334): мати — «Самокрытка Васса Тымофѣева дочь Печекого». Хрещені: Мелетій Никитин Кропива та Пелагія Димитрієва Сотниченка.' },
+          { y: '28.06.1860', t: 'Помер у віці 1 місяця (похований 30.06.1860, № 8; DGS 004546073, кадр 342). Причина смерті: «натуральной» (природна смерть немовляти).' }
+        ],
+        notes: ['Саме через народження сина Никити у 1860 р. Васса у шлюбних документах 1862 р. записана як «самокритка».'],
+        search: '',
+        sources: [
+          { label: 'Скан: Народження 27.05.1860 (DGS 004546073, кадр 334, № 10)', url: 'https://www.familysearch.org/ark:/61903/3:1:9398-H3CP-C?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6XWQ-4H5K&action=view&lang=uk' },
+          { label: 'Скан: Смерть 28.06.1860 (DGS 004546073, кадр 342, № 8)', url: 'https://www.familysearch.org/ark:/61903/3:1:9398-H3Z8-H?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6XWQ-42S1&action=view&lang=uk' }
+        ]
+      },
+      {
+        id: 'daria_n',
+        name: 'Дарія Никитина Шевченко',
+        maiden: 'невідоме',
+        sub: '≈1878 – 26.02.1912, Сердегівка',
+        gen: 6,
+        branch: 'she',
+        ev: 'doc',
+        relation: 'Прапрапрабабуся (мати Анни й Савви)',
+        life: [
+          { y: '1904–1912', t: 'У шлюбі з Тарасієм Симеоновим Шевченком народилися Савва (12.01.1904), Анна (16.11.1906) і Павел (пом. 13.01.1912).' },
+          { y: '26.02.1912', t: 'Померла в с. Сердегівка у віці 34 років (DGS 007811312 Sub2, кадр 146). Причина смерті: «Отъ водянки» (водянка / набрякова хвороба) — через півтора місяця після смерті немовляти Павла; Анна залишилася без мами у 5 років.' }
+        ],
+        notes: ['Дружина Тарасія Симеонова Шевченка. Підтверджена за сканами народжень Савви (1904), Анни (1906) та сканом її смерті 26.02.1912.'],
+        search: 'Метрики шлюбів с. Сердегівка за 1899, 1900, 1901 і 1903 рр. відсутні на FamilySearch (а в 1898 і 1902 рр. запису немає). Можливо, шлюб був у сусідньому селі нареченої.',
+        sources: [
+          { label: 'Скан: Смерть 26.02.1912, 34 р. (DGS 007811312, кадр 146)', url: 'https://www.familysearch.org/ark:/61903/1:1:6VTJ-H3PD?lang=uk' },
+          { label: 'Скан: Народження сина Савви (12.01.1904)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCS-7V3M?lang=uk' }
+        ]
+      },
+
+      // VII — 4×прадіди
+      {
+        id: 'kuzma_m',
+        name: 'Кузьма (Косма) Лукіанов Майданюк',
+        sub: '01.11.1813, Ягубець • солдат по білету',
+        gen: 7,
+        branch: 'mai',
+        ev: 'doc',
+        father: 'lukian_m',
+        mother: 'zenovia_i',
+        relation: '4×прадід (батько Якова Майданюка)',
+        life: [
+          { y: '01.11.1813', t: 'Народився в с. Обозівка-Ягубець (DGS 5682242, кадр 355, запис № 15). Батьки — піддані поміщика Яна Марковського.' },
+          { y: '1834–1841', t: 'Зафіксований у сповідних розписах с. Обозівка (1834, 1840, 1841) у дворі батька Лукіяна Тимофтеєва.' },
+          { y: 'до 1840', t: 'Одружився з Катериною Євдокимовою (у 1840 р. вона вже записана як невістка в домі Лукіяна).' },
+          { y: '13.02.1844', t: 'Народження сина Мартиніана (пом. 08.03.1850 у 6 років; DGS 4471130, кадр 473).' },
+          { y: '09.10.1853', t: 'Народження сина Якова — Кузьма записаний як «отпущенный по билету солдатъ» (після рекрутської служби).' }
+        ],
+        notes: ['Усі ключові етапи життя підтверджені сканами метричних книг 1813, 1844, 1853 рр. та сповідних розписів 1834–1841 рр.'],
+        search: 'Знайти точну дату шлюбу з Катериною Євдокимовою (~1835–1839) для її дівочого прізвища.',
+        sources: [
+          { label: 'Скан: Народження 01.11.1813 (DGS 5682242, кадр 355, № 15)', url: 'https://www.familysearch.org/ark:/61903/1:1:6X7C-9GJL?lang=uk' },
+          { label: 'Скан: Народження сина Якова (09.10.1853)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XHT-5297?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1841 р. (DGS 109478893, кадр 671)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MG-LX4Z?lang=uk' }
+        ]
+      },
+      {
+        id: 'evdokia_l_m',
+        name: 'Євдокія Лукіянівна Майданюк',
+        sub: '≈1824–1826, Обозівка-Ягубець',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'mai',
+        ev: 'doc',
+        sideOf: 'kuzma_m',
+        relation: 'Сестра Кузьми Лукіанова Майданюка',
+        life: [{ y: '1834–1841', t: 'Записана у сповідних розписах с. Обозівка (10 р. у 1834, 15 р. у 1841).' }],
+        notes: ['Донька Лукіяна Тимофтеєва Майданюка та Зеновії Іванової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1834 р. (DGS 109386703, кадр 42)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQLR-LXJM?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1841 р. (DGS 109478893, кадр 671)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MG-LX4Z?lang=uk' }
+        ]
+      },
+      {
+        id: 'maria_l_m',
+        name: 'Марія Лукіянівна Майданюк',
+        sub: '≈1832, Обозівка-Ягубець',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'mai',
+        ev: 'doc',
+        sideOf: 'kuzma_m',
+        relation: 'Сестра Кузьми Лукіанова Майданюка',
+        life: [{ y: '1834', t: 'Записана у сповідному розписі с. Обозівка 1834 р. (2 роки, DGS 109386703, кадр 42).' }],
+        notes: ['Донька Лукіяна Тимофтеєва Майданюка та Зеновії Іванової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1834 р. (DGS 109386703, кадр 42)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQLR-LXJM?lang=uk' }
+        ]
+      },
+      {
+        id: 'kateryna_p',
+        name: 'Катерина Євдокимова Майданюк',
+        maiden: 'невідоме',
+        sub: '≈1818, с. Ягубець',
+        gen: 7,
+        branch: 'mai',
+        ev: 'doc',
+        relation: '4×прабабуся (мати Якова Майданюка)',
+        life: [
+          { y: '≈1818', t: 'Орієнтовний рік народження (за сповідними розписами 1840–1841 рр. — 22/23 роки).' }
+        ],
+        notes: ['Підтверджена сканами 1840–1841, 1844 і 1853 рр. (Слово «Пустой» в індексі 1844 р. було технічною позначкою «порожньо» — на скані дівочого прізвища немає.)'],
+        search: 'Знайти запис про шлюб із Кузьмою (~1835–1839).',
+        sources: [
+          { label: 'Скан: Народження сина Мартиніана (13.02.1844, DGS 4471130)', url: 'https://www.familysearch.org/ark:/61903/1:1:KXPB-11V?lang=uk' }
+        ]
+      },
+      {
+        id: 'feodor_n',
+        name: 'Феодор Феодоров Нещадим',
+        sub: '17.02.1849, Сердегівка • селянин-власник',
+        gen: 7,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'feodor_yak_n',
+        mother: 'syhkl_i',
+        relation: '4×прадід (батько Власія)',
+        life: [
+          { y: '17.02.1849', t: 'Народився в с. Сердегівка (скан DGS 4498075, кадр 132). Хрещена мати — Домникія Трохимівна, дружина дядька Леонтія Нещадима.' },
+          { y: '1851', t: 'Записаний у сповідному розписі с. Сердегівка (3 роки) у дворі батька Феодора Якимова (DGS 109289615, кадр 1285).' },
+          { y: '27.10.1874', t: 'Одружився першим шлюбом (24 р.) із Євдокією Саввовою [Мурзою] (21 р.) у с. Сердегівка (скан DGS 7808047, кадр 68, запис № 3).' },
+          { y: '1876–1884', t: 'У шлюбі з Євдокією Саввовою народилися Стефанида (1876–1877), Авксентій (1878–1879), Власій (13.02.1882), Акелина (1883), Ісаакій (1884–1886).' },
+          { y: '1905', t: 'Записаний у Списку прихожан с. Сердегівка (#36, поруч із сином Власом #37; DGS 7811015, кадри 80–81).' }
+        ],
+        notes: [
+          'Двоюрідний брат Петра Леонтійовича Нещадима — батька акторки Рити Нещадименко та академіка Марка Нещадименка!',
+          'Хрещеним його сина Власія (1882) був його двоюрідний брат Іван Леонтієв Нещадим.'
+        ],
+        search: '',
+        sources: [
+          { label: 'Скан: Народження 17.02.1849 (DGS 4498075, кадр 132)', url: 'https://www.familysearch.org/ark:/61903/1:1:Q2QN-FFQM?lang=uk' },
+          { label: 'Скан: Шлюб 27.10.1874 (DGS 7808047, кадр 68, № 3)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-17KX-6?view=explore&lang=uk&groupId=M9MK-7L8' },
+          { label: 'Скан: Народження сина Власія (13.02.1882)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XCM-QFTV?lang=uk' }
+        ]
+      },
+      {
+        id: 'fekla_f_n',
+        name: 'Фекла Феодорівна Нещадим',
+        sub: '≈1846, Сердегівка',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'feodor_n',
+        relation: 'Старша сестра Феодора Феодорова Нещадима',
+        life: [{ y: '1851', t: 'Записана у сповідному розписі с. Сердегівка 1851 р. (5 років, DGS 109289615, кадр 1285).' }],
+        notes: ['Донька Феодора Якимова Нещадима та Сигклитикії Іванової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1285)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QHV-YQZX-J91V?lang=uk' }
+        ]
+      },
+      {
+        id: 'kyrylo_f_n',
+        name: 'Кирило Феодоров Нещадим',
+        sub: 'хрещ. 10.06.1852, Сердегівка',
+        badge: 'брат',
+        gen: 7,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'feodor_n',
+        relation: 'Молодший брат Феодора Феодорова Нещадима',
+        life: [{ y: '10.06.1852', t: 'Хрещений у с. Сердегівка.' }],
+        notes: ['Син Феодора Якимова Нещадима та Сигклитикії Іванової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Хрещення 10.06.1852', url: 'https://www.familysearch.org/ark:/61903/1:1:Q2QN-P55D?lang=uk' }]
+      },
+      {
+        id: 'mykhailo_f_n',
+        name: 'Михайло Феодоров Нещадим',
+        sub: 'Сердегівка',
+        badge: 'брат',
+        gen: 7,
+        branch: 'nes',
+        ev: 'mix',
+        sideOf: 'feodor_n',
+        relation: 'Брат Феодора Феодорова Нещадима',
+        life: [],
+        notes: ['Син Феодора Якимова Нещадима та Сигклитикії Іванової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Запис 6X71-BMPN', url: 'https://www.familysearch.org/ark:/61903/1:1:6X71-BMPN?lang=uk' }]
+      },
+      {
+        id: 'evdokia_s',
+        name: 'Євдокія Саввова Нещадим',
+        maiden: 'Мурза',
+        sub: '01.03.1851, Сердегівка • шлюб 27.10.1874',
+        gen: 7,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'savva_murza',
+        mother: 'maria_k_murza',
+        relation: '4×прабабуся (мати Власія Нещадима)',
+        life: [
+          { y: '01.03.1851', t: 'Народилася в с. Сердегівка (підтверджено сканом DGS 4498018, кадр 154, запис № 1): батьки — Савва Трофимов Мурзенко та Марія Константинова.' },
+          { y: '1851–1866', t: 'Зафіксована у сповідних розписах с. Сердегівка (1 р. у 1851, 12 у 1862, 14 у 1864, 16 у 1866).' },
+          { y: '27.10.1874', t: 'Вінчання першим шлюбом із Феодором Феодоровим Нещадимом (DGS 7808047, кадр 68, запис № 3). Поручителі — дядьки Тимофій і Спиридон Трофимови Мурзи.' }
+        ],
+        notes: [
+          'Хрещені при народженні 1851 р.: Філіпп Миронов Тарасенко та дівиця Матрона (донька Мойсея Ситника).',
+          'Родини Нещадим і Мурза жили сусідніми дворами в Сердегівці щонайменше з 1801 року!',
+          'Мати 5 дітей у с. Сердегівка (1876–1884).'
+        ],
+        search: '',
+        sources: [
+          { label: 'Скан: Народження 01.03.1851 (DGS 4498018, кадр 154, № 1)', url: 'https://www.familysearch.org/ark:/61903/1:1:QVSZ-3H2N?lang=uk' },
+          { label: 'Скан: Шлюб 27.10.1874 (DGS 7808047, кадр 68, № 3)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-17KX-6?view=explore&lang=uk&groupId=M9MK-7L8' },
+          { label: 'Скан: Сповідний розпис 1866 р. (DGS 7799831, кадр 97)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ54-348X?lang=uk' }
+        ]
+      },
+      {
+        id: 'moisei_s_murza',
+        name: 'Мойсей Саввович Мурза',
+        sub: 'хрещ. 04.09.1854, Сердегівка',
+        badge: 'брат',
+        gen: 7,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'evdokia_s',
+        relation: 'Брат Євдокії Саввової Мурзи',
+        life: [
+          { y: '04.09.1854', t: 'Хрещений у с. Сердегівка.' },
+          { y: '1862–1866', t: 'Записаний у сповідних розписах с. Сердегівка (8 р. у 1862, 12 у 1866).' }
+        ],
+        notes: ['Син Савви Трофимова Мурзи та Марії Константинової.'],
+        search: '',
+        sources: [
+          { label: 'FamilySearch: Хрещення 04.09.1854', url: 'https://www.familysearch.org/ark:/61903/1:1:Q2QJ-VSPM?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1866 р. (DGS 7799831, кадр 97)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ54-348X?lang=uk' }
+        ]
+      },
+      {
+        id: 'natalia_s_murza',
+        name: 'Наталія Саввівна Мурза',
+        sub: '≈1858–1860, Сердегівка',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'evdokia_s',
+        relation: 'Сестра Євдокії Саввової Мурзи',
+        life: [{ y: '1862–1866', t: 'Записана у сповідних розписах с. Сердегівка (3 р. у 1862, 5 у 1864, 7 у 1866).' }],
+        notes: [
+          'Донька Савви Трофимова Мурзи та Марії Константинової.',
+          'НЕ близнючка Анастасії (26.10.1859): на скані метрики 1859 р. народжена лише одна дівчинка — Анастасія. Оскільки Анастасії немає у сповідних розписах 1862–1866 рр., Наталія або народилася ~1858 чи ~1860–1861 рр. (якщо Анастасія померла немовлям), або писар сповідного розпису помилково записав інше ім’я.'
+        ],
+        search: 'За бажанням — перевірити метрики народжень і смертей с. Сердегівка за 1858–1861 рр.',
+        sources: [{ label: 'Скан: Сповідний розпис 1866 р. (DGS 7799831, кадр 97)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ54-348X?lang=uk' }]
+      },
+      {
+        id: 'anastasia_s_murza',
+        name: 'Анастасія Саввівна Мурза',
+        sub: '26.10.1859, Сердегівка',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'evdokia_s',
+        relation: 'Сестра Євдокії Саввової Мурзи',
+        life: [
+          { y: '26.10.1859', t: 'Народилася в с. Сердегівка, хрещена 27.10.1859 (підтверджено сканом DGS 004590357, кадр 287, Ф. 127 о. 1012 д. 3260, запис № 11).' }
+        ],
+        notes: [
+          'Донька Савви Трофимова Мурзи та Марії Константинової. Хрещені: Філіпп Миронов Тарасенко та солдатка Варвара Феодосієва.',
+          'НЕ близнючка Наталії: запис № 11 — єдине народження в цій родині в жовтні 1859 р. (запис № 10 — Шевченко, № 12 — Черний). У сповідних розписах 1862–1866 рр. відсутня (ймовірно, померла немовлям у 1859–1861 рр., або її помилково записали як Наталію).'
+        ],
+        search: 'За бажанням — перевірити метрику смертей с. Сердегівка за 1859–1861 рр.',
+        sources: [
+          { label: 'Скан: Народження 26.10.1859 (DGS 004590357, кадр 287, № 11)', url: 'https://www.familysearch.org/ark:/61903/3:1:9396-GGFR-W?view=explore&lang=uk&groupId=TH-1-12382-10697-79' },
+          { label: 'FamilySearch: Індекс 6X7V-Y6WH', url: 'https://www.familysearch.org/ark:/61903/1:1:6X7V-Y6WH?lang=uk' }
+        ]
+      },
+      {
+        id: 'symeon_sh',
+        name: 'Симеон Михайлов Шевченко',
+        sub: '≈1827–1828, Сердегівка • 2-й шлюб 13.05.1862',
+        gen: 7,
+        branch: 'she',
+        ev: 'doc',
+        father: 'mykhailo_sh',
+        mother: 'evdokia_yak',
+        relation: '4×прадід (батько Тарасія)',
+        life: [
+          { y: '≈1828', t: 'Вперше з’являється немовлям у сповідному розписі с. Сердегівка 1828 р. (DGS 109328235, кадр 865).' },
+          { y: '1851–1860', t: 'У 1-му шлюбі з Єфимією Марковою (23 р. у 1851, DGS 109289615, кадр 1284); діти Надежда (1852), Марфа (1854), Харитина (~1858), Симеон (1860). Овдовів між кінцем 1860 і початком 1862 р. (у сповідці 1862 р. записаний вдівцем 35 р.).' },
+          { y: '13.05.1862', t: 'Вінчання 2-м шлюбом (35 р., вдівець) у сусідньому с. Надточаївка (Златоустівська церква) із Вассою Тимофієвою Печекою (18–19 р., донькою Тимофія Димитрієва Печекого; підтверджено двома незалежними сканами: ЦДІАК Ф. 127 о. 1012 д. 3447 № 10 та ДАЧО Ф. 267 о. 1 д. 4 — брачний обыск!).' },
+          { y: '1863–1881', t: 'У 2-му шлюбі з Вассою Тимофієвою народилися Феофан (~1863), Іаков (1872), Тарасій (07.04.1876) і Параскева (1881).' }
+        ],
+        notes: ['Підтверджений неперервним ланцюгом сповідних розписів с. Сердегівка 1828–1866 рр., двома сканами шлюбу 1862 р. та метрикою сина 1876 р.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Шлюб 13.05.1862, с. Надточаївка (DGS 004590091, кадр 683, № 10)', url: 'https://www.familysearch.org/ark:/61903/3:1:9396-GK6M-B?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6X79-S3T4&action=view&lang=uk' },
+          { label: 'Скан: Брачний обыск 13.05.1862 (ДАЧО DGS 007817356, кадри 69–70)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSW-SWRX?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6VTV-4B81&action=view&lang=uk' },
+          { label: 'Скан: Сповідний розпис 1864 р., Сердегівка (DGS 109508658, кадр 1154)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QHK-3Q8F-D938-V?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX4ML-PBZH&action=view&lang=uk' },
+          { label: 'Скан: Народження сина Тарасія (07.04.1876)', url: 'https://www.familysearch.org/ark:/61903/1:1:6XC9-31PW?lang=uk' }
+        ]
+      },
+      {
+        id: 'melania_m_sh',
+        name: 'Меланія Михайлівна Шевченко',
+        sub: '≈1824, Сердегівка',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'symeon_sh',
+        relation: 'Старша сестра Симеона Шевченка',
+        life: [{ y: '1826–1827', t: 'Записана у сповідних розписах с. Сердегівка (2 р. у 1826, 3 р. у 1827).' }],
+        notes: ['Донька Михайла Феодорова Шевченка та Євдокії Яківни.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1826 р. (DGS 109328196, кадр 853)', url: 'https://www.familysearch.org/ark:/61903/1:1:XW1Z-SZZS?lang=uk' }
+        ]
+      },
+      {
+        id: 'prokofii_m_sh',
+        name: 'Прокофій Михайлов Шевченко',
+        sub: '≈1830, Сердегівка',
+        badge: 'брат',
+        gen: 7,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'symeon_sh',
+        relation: 'Молодший брат Симеона Шевченка',
+        life: [{ y: '1851', t: 'Записаний у сповідному розписі с. Сердегівка 1851 р. (21 рік, DGS 109289615, кадр 1284).' }],
+        notes: ['Син Михайла Феодорова Шевченка та Євдокії Яківни.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1284)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4M6-X1J7?lang=uk' }
+        ]
+      },
+      {
+        id: 'tetiana_m_sh',
+        name: 'Тетяна Михайлівна Шевченко',
+        sub: '≈1838, Сердегівка',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'symeon_sh',
+        relation: 'Молодша сестра Симеона Шевченка',
+        life: [{ y: '1851', t: 'Записана у сповідному розписі с. Сердегівка 1851 р. (13 років).' }],
+        notes: ['Донька Михайла Феодорова Шевченка та Євдокії Яківни.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1284)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4M6-X1J7?lang=uk' }
+        ]
+      },
+      {
+        id: 'anna_m_sh',
+        name: 'Анна Михайлівна Шевченко',
+        sub: '≈1839, Сердегівка',
+        badge: 'сестра',
+        gen: 7,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'symeon_sh',
+        relation: 'Молодша сестра Симеона Шевченка',
+        life: [{ y: '1851', t: 'Записана у сповідному розписі с. Сердегівка 1851 р. (12 років).' }],
+        notes: ['Донька Михайла Феодорова Шевченка та Євдокії Яківни.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1284)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4M6-X1J7?lang=uk' }
+        ]
+      },
+      {
+        id: 'vassa_t',
+        name: 'Васса Тимофієва Шевченко',
+        maiden: 'Печека (Печекій)',
+        sub: '≈1843, с. Надточаївка • шлюб 13.05.1862',
+        gen: 7,
+        branch: 'she',
+        ev: 'doc',
+        father: 'tymofii_pechekii',
+        relation: '4×прабабуся (мати Тарасія Шевченка)',
+        life: [
+          { y: '13.05.1862', t: 'Вінчання першим шлюбом (18–19 р.) у Златоустівській церкві с. Надточаївка з вдівцем Симеоном Михайловим Шевченком із с. Сердегівка: «Невѣста Самокрытка Васса Тымофеева, Тымофія Димитріева Печекого дочь, жителька Села Надточаевки» (ЦДІАК DGS 004590091, кадр 683, № 10; брачний обыск ДАЧО DGS 007817356, кадри 69–70).' },
+          { y: '1864–1881', t: 'У сповідних розписах с. Сердегівка (23 р. у 1864, 25 у 1866); мати Феофана (~1863), Іакова (1872), Тарасія (1876) та Параскеви (1881).' }
+        ],
+        notes: [
+          'Дівоче прізвище Печека / Печекій (с. Надточаївка, ~10 км від Сердегівки) підтверджено двома незалежними сканами шлюбу 1862 р.!',
+          'У обох документах названа «самокриткою»: за два роки до шлюбу (27.05.1860) вона народила позашлюбного сина Никиту, який помер немовлям 28.06.1860.'
+        ],
+        search: 'Можна дослідити гілку Печеких у с. Надточаївка (сповідні розписи 1820–1860-х рр.)!',
+        sources: [
+          { label: 'Скан: Шлюб 13.05.1862, с. Надточаївка (DGS 004590091, кадр 683, № 10)', url: 'https://www.familysearch.org/ark:/61903/3:1:9396-GK6M-B?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6X79-S3T4&action=view&lang=uk' },
+          { label: 'Скан: Брачний обыск 13.05.1862 (ДАЧО DGS 007817356, кадри 69–70)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSW-SWRX?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6VTV-4B81&action=view&lang=uk' },
+          { label: 'Скан: Сповідний розпис 1864 р. (DGS 109508658, кадр 1154)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QHK-3Q8F-D938-V?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AX4ML-PBZH&action=view&lang=uk' }
+        ]
+      },
+
+      // VIII — 5×прадіди
+      {
+        id: 'tymofii_pechekii',
+        name: 'Тимофій Димитрієв Печекій',
+        sub: 'с. Надточаївка (батько Васси)',
+        gen: 8,
+        branch: 'she',
+        ev: 'doc',
+        father: 'dymytrii_pechekii',
+        relation: '5×прадід (батько Васси Тимофієвої Печекої)',
+        life: [
+          { y: '13.05.1862', t: 'Названий у метриці та брачному обыску шлюбу доньки Васси в с. Надточаївка: «Тымофія Димитріева Печекого дочь» (поручитель — ймовірний брат Євдоким Димитрієв Печекій).' }
+        ],
+        notes: ['Нова підтверджена гілка предків із с. Надточаївка!'],
+        search: 'Перевірити сповідні розписи с. Надточаївка 1840–1860-х рр., щоб знайти його дружину, роки життя та батьків.',
+        sources: [
+          { label: 'Скан: Шлюб доньки Васси 13.05.1862 (DGS 004590091, кадр 683)', url: 'https://www.familysearch.org/ark:/61903/3:1:9396-GK6M-B?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6X79-S3T4&action=view&lang=uk' },
+          { label: 'Скан: Брачний обыск 13.05.1862 (ДАЧО DGS 007817356, кадри 69–70)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSW-SWRX?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6VTV-4B81&action=view&lang=uk' }
+        ]
+      },
+      {
+        id: 'feodor_yak_n',
+        name: 'Феодор Якимов Нещадим',
+        sub: '≈1814, с. Сердегівка',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'ioakym_n',
+        mother: 'elena_n',
+        relation: '5×прадід (батько Феодора Нещадима)',
+        life: [
+          { y: '1818–1831', t: 'Записаний у сповідних розписах с. Сердегівка (4 р. у 1818, 6 у 1820, 13 у 1827, 1831) разом із братом Леонтієм та сестрою Єфросинією.' },
+          { y: '17.02.1849', t: 'Народження сина Феодора (DGS 4498075, кадр 132).' },
+          { y: '1851', t: 'Сповідний розпис 1851 р. (DGS 109289615, кадр 1285): Феодор (42), дружина Сигклитикія (28), діти Фекла (5), Феодор (3). Пізніше народилися Кирило (1852) і Михайло.' }
+        ],
+        notes: ['Рідний брат Леонтія Якимова Нещадима — діда відомої акторки Рити Нещадименко й академіка Марка Нещадименка!'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 329, двір № 25)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-8T1W?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1827 р. (DGS 109324875, кадр 864)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MN-RXBP?lang=uk' }
+        ]
+      },
+      {
+        id: 'leontii_n',
+        name: 'Леонтій Якимов Нещадим',
+        sub: '≈1809 • дід Рити й Марка Нещадименків!',
+        badge: 'брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'feodor_yak_n',
+        relation: 'Рідний брат Феодора Якимова Нещадима',
+        life: [
+          { y: '1818–1851', t: 'У сповідці 1851 р. (двір № 33) записаний із дружиною Домникією Трохимівною (37) та дітьми: Петро (6, батько Рити, Марка, Івана і Юхима Нещадименків!), Параскева (8), Ксенія (2).' }
+        ],
+        notes: ['Прямий доказ, що ваша родина і знаменитий український рід Нещадименків із Сердегівки — одна родина (спільний предок Іоаким Емеліянов Нещадим)!'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 329)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-8T1W?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1827 р. (DGS 109324875, кадр 864)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MN-RXBP?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1285)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QHV-YQZX-J91V?lang=uk' }
+        ]
+      },
+      {
+        id: 'efrosynia_yak_n',
+        name: 'Єфросинія Якимівна Нещадим',
+        sub: '≈1816, с. Сердегівка',
+        badge: 'сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'feodor_yak_n',
+        relation: 'Рідна сестра Феодора Якимова Нещадима',
+        life: [
+          { y: '1818–1831', t: 'Записана у сповідних розписах с. Сердегівка (2 р. у 1818, 4 у 1820, 11 у 1827, 1831) у дворі діда Емеліяна та батька Іоакима.' }
+        ],
+        notes: ['Донька Іоакима Емеліянова Нещадима та Єлени.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 329)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-8T1W?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1827 р. (DGS 109324875, кадр 864)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MN-RXBP?lang=uk' }
+        ]
+      },
+      {
+        id: 'syhkl_i',
+        name: 'Сигклитикія Іванова Нещадим',
+        maiden: 'невідоме',
+        sub: '≈1823, с. Сердегівка',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '5×прабабуся (мати Феодора Нещадима)',
+        life: [],
+        notes: ['Дружина Феодора Якимова Нещадима (28 р. у сповідці 1851 р.), мати Фекли, Феодора (1849), Кирила (1852) та Михайла.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Народження сина Феодора (17.02.1849)', url: 'https://www.familysearch.org/ark:/61903/1:1:Q2QN-FFQM?lang=uk' }
+        ]
+      },
+      {
+        id: 'savva_murza',
+        name: 'Савва Трофимов Мурза',
+        sub: '≈1821–1823, Сердегівка • шлюб 12.02.1850',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'trofym_murza',
+        mother: 'ksenia_i_murza',
+        relation: '5×прадід (батько Євдокії Саввової)',
+        life: [
+          { y: '1827–1841', t: 'Записаний у сповідних розписах с. Сердегівка у дворі батька Трофима (8 р. у 1827, 12 у 1831, 22 у 1841).' },
+          { y: '12.02.1850', t: 'Вінчання першим шлюбом (27 р.) у сусідньому с. Сигнаївка з Марією Константиновою Думенко (19 р., донькою померлого сигнаївського селянина Константина Думенка). Савва записаний як селянин поміщика генерала Івана Олексійовича Орлова (ЦДІАК Ф. 127 о. 1012 д. 2589, DGS 004498095, кадр 459, № 11). Поручителі: Мойсей Кононов Ситник та брат Петро Трофимов Мурзенко.' },
+          { y: '01.03.1851', t: 'Народження доньки Євдокії (DGS 4498018, кадр 154).' },
+          { y: '1851–1866', t: 'Сповідні розписи с. Сердегівка (1851, 1862, 1864, 1866; двір № 30–33) разом із дружиною Марією та дітьми Євдокією, Мойсеєм і Наталією.' }
+        ],
+        notes: ['У різних документах записаний як Мурза або Мурзенко.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Шлюб 12.02.1850, с. Сигнаївка (DGS 004498095, кадр 459, № 11)', url: 'https://www.familysearch.org/ark:/61903/3:1:9Q97-YSJS-HX4?view=explore&lang=uk&groupId=M9SW-TTS' },
+          { label: 'Скан: Народження доньки Євдокії 01.03.1851 (DGS 4498018)', url: 'https://www.familysearch.org/ark:/61903/1:1:QVSZ-3H2N?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1866 р. (DGS 7799831, кадр 97)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ54-348X?lang=uk' }
+        ]
+      },
+      {
+        id: 'maria_k_murza',
+        name: 'Марія Константинова Мурза',
+        maiden: 'Думенко (Душейко)',
+        sub: '≈1830–1831, с. Сигнаївка • шлюб 12.02.1850',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'konstantyn_dumenko',
+        mother: 'paraskeva_p_dush',
+        relation: '5×прабабуся (мати Євдокії Саввової)',
+        life: [
+          { y: '1833–1842', t: 'Записана у сповідних розписах с. Сигнаївка (11 років у 1842 р., DGS 007799516, кадр 461, двір № 82) як молодша донька Марія у дворі батька Константина Павлова Душейка та матері Параскеви Петрової (в родині була також старша зведена сестра Марія ≈1819 р.н. від першого шлюбу батька).' },
+          { y: '12.02.1850', t: 'Вінчання першим шлюбом (19 р.) у с. Сигнаївка із Саввою Трофимовим Мурзенком: «Девица Марія, умершаго Сигнаевскаго крестьянина Константина Думенка дочь» (DGS 004498095, кадр 459, № 11). Поручителі: Захарій Олексіїв Мазкун і Михайло Никифоров Підмогильний.' },
+          { y: '1851–1866', t: 'Підтверджена сканом народження Євдокії (01.03.1851) та сповідними розписами с. Сердегівка (23 р. у 1851, 38 у 1866).' }
+        ],
+        notes: [
+          'Дівоче прізвище в документах с. Сигнаївка пишеться як Душейко / Душенко / Дуженко / Думенко — усі форми стосуються однієї родини!',
+          'Дружина Савви Трофимова Мурзи, мати Євдокії (1851), Мойсея (1854), Наталії та Анастасії (1859).'
+        ],
+        search: '',
+        sources: [
+          { label: 'Скан: Шлюб 12.02.1850, с. Сигнаївка (DGS 004498095, кадр 459, № 11)', url: 'https://www.familysearch.org/ark:/61903/3:1:9Q97-YSJS-HX4?view=explore&lang=uk&groupId=M9SW-TTS' },
+          { label: 'Скан: Сповідний розпис 1842 р., Сигнаївка (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9X-PQ88-Y?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AXQT6-FPLN&action=view&lang=uk' },
+          { label: 'Скан: Народження доньки Євдокії 01.03.1851', url: 'https://www.familysearch.org/ark:/61903/1:1:QVSZ-3H2N?lang=uk' }
+        ]
+      },
+      {
+        id: 'ioann_k_dush',
+        name: 'Іоанн Константинов Душейко',
+        sub: '14.11.1829, с. Сигнаївка',
+        badge: 'брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Рідний брат Марії Константинової Думенко',
+        life: [
+          { y: '14.11.1829', t: 'Народився в с. Сигнаївка (DGS 007816556, кадр 7, № 50; батьки: Костантин Дуженко та Параскева).' },
+          { y: '1833–1842', t: 'У сповідних розписах с. Сигнаївка (4 р. у 1833, 13 у 1842).' }
+        ],
+        notes: ['Син Константина Павлова Душейка та Параскеви Петрової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Народження 14.11.1829 (DGS 007816556, кадр 7)', url: 'https://www.familysearch.org/ark:/61903/1:1:6VT8-Z9LV?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1842 р. (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQT6-FPLN?lang=uk' }
+        ]
+      },
+      {
+        id: 'evdokia_k_dush',
+        name: 'Євдокія Константинівна Душенко',
+        sub: '23.02.1833, с. Сигнаївка',
+        badge: 'сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Рідна сестра Марії Константинової Думенко',
+        life: [
+          { y: '23.02.1833', t: 'Народилася в с. Сигнаївка (DGS 007816557; батьки: Константин Павлов Душенко та Параскева Петрова).' },
+          { y: '1841–1842', t: 'У сповідних розписах с. Сигнаївка (8 р. у 1841, 9 у 1842).' }
+        ],
+        notes: ['Донька Константина Павлова Душейка та Параскеви Петрової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Народження 23.02.1833 (DGS 007816557)', url: 'https://www.familysearch.org/ark:/61903/1:1:6VT8-R31L?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1842 р. (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQT6-FPLN?lang=uk' }
+        ]
+      },
+      {
+        id: 'ksenia_k_dush',
+        name: 'Ксенія Константинівна Душейко',
+        sub: '≈1836, с. Сигнаївка',
+        badge: 'сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Рідна сестра Марії Константинової Думенко',
+        life: [{ y: '1841–1842', t: 'У сповідних розписах с. Сигнаївка (5 р. у 1841, 6 у 1842).' }],
+        notes: ['Донька Константина Павлова Душейка та Параскеви Петрової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1842 р. (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQT6-FPLN?lang=uk' }
+        ]
+      },
+      {
+        id: 'dymytrii_k_dush',
+        name: 'Димитрій Константинов Душейко',
+        sub: '≈1814, с. Сигнаївка',
+        badge: 'зведений брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Зведений брат Марії (від 1-го шлюбу батька з Анною)',
+        life: [{ y: '1817–1842', t: 'У сповідних розписах с. Сигнаївка (3 р. у 1817, 28 у 1842).' }],
+        notes: ['Син Константина Павлова Душейка та 1-ї дружини Анни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1842 р. (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQT6-FPLN?lang=uk' }]
+      },
+      {
+        id: 'ilia_k_dush',
+        name: 'Ілія Константинов Душейко',
+        sub: '≈1817–1819, с. Сигнаївка',
+        badge: 'зведений брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Зведений брат Марії (від 1-го шлюбу батька з Анною)',
+        life: [{ y: '1822–1842', t: 'У сповідних розписах с. Сигнаївка (5 р. у 1822, 23 у 1842).' }],
+        notes: ['Син Константина Павлова Душейка та 1-ї дружини Анни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1842 р. (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQT6-FPLN?lang=uk' }]
+      },
+      {
+        id: 'maria_st_k_dush',
+        name: 'Марія Константинівна Душейко (старша)',
+        sub: '≈1819, с. Сигнаївка',
+        badge: 'зведена сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Старша зведена сестра-тезка (від 1-го шлюбу батька з Анною)',
+        life: [{ y: '1822–1842', t: 'У сповідних розписах с. Сигнаївка (3 р. у 1822, 23 у 1842 — у домі жили дві сестри з ім’ям Марія!).' }],
+        notes: ['Донька Константина Павлова Душейка та 1-ї дружини Анни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1842 р. (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQT6-FPLN?lang=uk' }]
+      },
+      {
+        id: 'daria_k_dush',
+        name: 'Дарія Константинівна Душейко',
+        sub: '≈1822–1823, с. Сигнаївка',
+        badge: 'зведена сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Зведена сестра Марії (від 1-го шлюбу батька з Анною)',
+        life: [{ y: '1828–1842', t: 'У сповідних розписах с. Сигнаївка (6 р. у 1828, 19 у 1842).' }],
+        notes: ['Донька Константина Павлова Душейка та 1-ї дружини Анни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1842 р. (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQT6-FPLN?lang=uk' }]
+      },
+      {
+        id: 'venedykt_k_dush',
+        name: 'Венедикт Константинов Душейко',
+        sub: '≈1821–1823, с. Сигнаївка',
+        badge: 'зведений брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Зведений брат Марії (від 1-го шлюбу батька)',
+        life: [{ y: '1828–1833', t: 'У сповідних розписах с. Сигнаївка (5 р. у 1828, 12 у 1833).' }],
+        notes: ['Син Константина Павлова Душейка.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1828 р. (DGS 109325054, кадр 601)', url: 'https://www.familysearch.org/ark:/61903/1:1:XW1C-FH2W?lang=uk' }]
+      },
+      {
+        id: 'liubovia_k_dush',
+        name: 'Любовія Константинівна Душейко',
+        sub: '≈1805–1806, с. Сигнаївка',
+        badge: 'зведена сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Зведена сестра Марії (від 1-го шлюбу батька з Анною)',
+        life: [{ y: '1817–1822', t: 'У сповідних розписах с. Сигнаївка (11 р. у 1817, 17 у 1822).' }],
+        notes: ['Донька Константина Павлова Душейка та 1-ї дружини Анни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1822 р. (DGS 007804281, кадр 528)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5V-NNQT?lang=uk' }]
+      },
+      {
+        id: 'efrosynia_k_dush',
+        name: 'Єфросинія Константинівна Душейко',
+        sub: '≈1809–1810, с. Сигнаївка',
+        badge: 'зведена сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Зведена сестра Марії (від 1-го шлюбу батька з Анною)',
+        life: [{ y: '1817–1833', t: 'У сповідних розписах с. Сигнаївка (7 р. у 1817, 21 у 1833).' }],
+        notes: ['Донька Константина Павлова Душейка та 1-ї дружини Анни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1822 р. (DGS 007804281, кадр 528)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5V-NNQT?lang=uk' }]
+      },
+      {
+        id: 'kateryna_k_dush',
+        name: 'Катерина Константинівна Душенко',
+        sub: '≈1815, с. Сигнаївка',
+        badge: 'зведена сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'maria_k_murza',
+        relation: 'Зведена сестра Марії (від 1-го шлюбу батька з Анною)',
+        life: [{ y: '1817', t: 'У сповідному розписі с. Сигнаївка 1817 р. (2 роки).' }],
+        notes: ['Донька Константина Павлова Душейка та 1-ї дружини Анни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1817 р. (DGS 007804291, кадр 457)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL3-NBZN?lang=uk' }]
+      },
+      {
+        id: 'tymofii_murza',
+        name: 'Тимофій Трофимов Мурза',
+        sub: '≈1817, Сердегівка (поручитель 1874)',
+        badge: 'брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'savva_murza',
+        relation: 'Брат Савви Трофимова (дядько Євдокії)',
+        life: [
+          { y: '1820–1841', t: 'У сповідних розписах с. Сердегівка (3 р. у 1820, 10 у 1827, 24 у 1841).' },
+          { y: '27.10.1874', t: 'Поручитель по нареченій на вінчанні племінниці Євдокії.' }
+        ],
+        notes: ['Син Трофима Дорофеєва Мурзи та Ксенії Іванової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Шлюб Євдокії 27.10.1874 (DGS 7808047, кадр 68)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-17KX-6?view=explore&lang=uk&groupId=M9MK-7L8' },
+          { label: 'Скан: Сповідний розпис 1841 р. (DGS 109289589, кадр 1019)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQLD-TC22?lang=uk' }
+        ]
+      },
+      {
+        id: 'spyrydon_murza',
+        name: 'Спиридон Трофимов Мурза',
+        sub: '≈1828–1833, Сердегівка (поручитель 1874)',
+        badge: 'брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'savva_murza',
+        relation: 'Брат Савви Трофимова (дядько Євдокії)',
+        life: [
+          { y: '1831–1866', t: 'У сповідках с. Сердегівка (3 р. у 1831, 13 у 1841, 33 у 1866 із дружиною та синами Кодратом і Арсенієм).' },
+          { y: '27.10.1874', t: 'Поручитель по нареченій на вінчанні племінниці Євдокії.' }
+        ],
+        notes: ['Син Трофима Дорофеєва Мурзи та Ксенії Іванової.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Шлюб Євдокії 27.10.1874 (DGS 7808047, кадр 68)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-17KX-6?view=explore&lang=uk&groupId=M9MK-7L8' },
+          { label: 'Скан: Сповідний розпис 1866 р. (DGS 7799831, кадр 97)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ54-348X?lang=uk' }
+        ]
+      },
+      {
+        id: 'petro_t_murza',
+        name: 'Петро Трофимов Мурза',
+        sub: '≈1821, с. Сердегівка',
+        badge: 'брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'savva_murza',
+        relation: 'Брат Савви Трофимова Мурзи',
+        life: [{ y: '1827–1851', t: 'У сповідках с. Сердегівка (6 р. у 1827, 20 у 1841, 30 у 1851 з дружиною Лукією Івановою та дітьми Григорієм, Матроною й Іоанном).' }],
+        notes: ['Син Трофима Дорофеєва Мурзи та Ксенії Іванової.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1284)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4M6-6B7L?lang=uk' }]
+      },
+      {
+        id: 'ioann_t_murza',
+        name: 'Іоанн Трофимов Мурза',
+        sub: '≈1825, с. Сердегівка',
+        badge: 'брат',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'savva_murza',
+        relation: 'Брат Савви Трофимова Мурзи',
+        life: [{ y: '1827–1866', t: 'У сповідках с. Сердегівка (2 р. у 1827, 16 у 1841, 35 у 1866 з дружиною Марією Захарієвою).' }],
+        notes: ['Син Трофима Дорофеєва Мурзи та Ксенії Іванової.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1866 р. (DGS 7799831, кадр 97)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ54-348X?lang=uk' }]
+      },
+      {
+        id: 'evhenia_t_murza',
+        name: 'Євгенія Трофимівна Мурза',
+        sub: '04.01.1811, с. Сердегівка',
+        badge: 'сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'savva_murza',
+        relation: 'Старша сестра Савви Трофимова Мурзи',
+        life: [{ y: '04.01.1811', t: 'Народилася в с. Сердегівка (сповідки 1816–1841 рр.).' }],
+        notes: ['Донька Трофима Дорофеєва Мурзи та Ксенії Іванової.'],
+        search: '',
+        sources: [{ label: 'FamilySearch: Народження 04.01.1811', url: 'https://www.familysearch.org/ark:/61903/1:1:6X7H-KNSM?lang=uk' }]
+      },
+      {
+        id: 'syhkl_t_murza',
+        name: 'Сигклитикія Трофимівна Мурза',
+        sub: '≈1809, с. Сердегівка',
+        badge: 'сестра',
+        gen: 8,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'savva_murza',
+        relation: 'Старша сестра Савви Трофимова Мурзи',
+        life: [{ y: '1816–1820', t: 'У сповідних розписах с. Сердегівка (6–7 р. у 1816, 11 р. у 1820).' }],
+        notes: ['Донька Трофима Дорофеєва Мурзи.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1816 р. (DGS 7805858, кадр 175)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQLW-PBZR?lang=uk' }]
+      },
+      {
+        id: 'mykhailo_sh',
+        name: 'Михайло Феодоров Шевченко',
+        sub: '≈1802, с. Сердегівка (син Швеця)',
+        gen: 8,
+        branch: 'she',
+        ev: 'doc',
+        father: 'feodor_shvets',
+        mother: 'matrona_sh',
+        relation: '5×прадід (батько Симеона Шевченка)',
+        life: [
+          { y: '1818–1820', t: 'Записаний як син Феодора Швеця у сповідних розписах с. Сердегівка (16–18 р., DGS 7805867, кадр 328).' },
+          { y: '1826–1851', t: 'Із 1826 р. записується під прізвищем Шевченко («син Швеця») із дружиною Євдокією Яківною та дітьми Меланією, Симеоном (~1828), Прокофієм, Тетяною й Анною.' }
+        ],
+        notes: ['На його поколінні у 1820–1826 рр. зафіксовано документальний перехід прізвища Швець → Шевченко!'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1826 р. (DGS 109328196, кадр 853)', url: 'https://www.familysearch.org/ark:/61903/1:1:XW1Z-SZZS?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1284)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4M6-X1J7?lang=uk' }
+        ]
+      },
+      {
+        id: 'ilia_f_sh',
+        name: 'Ілія Феодоров Шевченко',
+        sub: '≈1801, с. Сердегівка',
+        badge: 'брат',
+        gen: 8,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'mykhailo_sh',
+        relation: 'Старший брат Михайла Феодорова Шевченка',
+        life: [
+          { y: '1818–1827', t: 'У 1818–1820 рр. записаний як син Феодора Швеця (17 р., дружина Анна 19 р.); у 1827 р. (30 р., DGS 109324875, кадр 863) — вже під прізвищем Шевченко.' }
+        ],
+        notes: ['Син Феодора Швеця та Матрони.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 328)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-N42L?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1820 р. (DGS 7804152)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5F-J1J2?lang=uk' }
+        ]
+      },
+      {
+        id: 'paraskeva_f_sh',
+        name: 'Параскева Феодорівна Швець',
+        sub: '≈1807, с. Сердегівка',
+        badge: 'сестра',
+        gen: 8,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'mykhailo_sh',
+        relation: 'Сестра Михайла Феодорова Шевченка',
+        life: [{ y: '1818–1820', t: 'Записана у сповідних розписах с. Сердегівка (11 р. у 1818, 12 р. у 1819).' }],
+        notes: ['Донька Феодора Швеця та Матрони.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 328)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-N42L?lang=uk' }
+        ]
+      },
+      {
+        id: 'vasyl_f_sh',
+        name: 'Василій Феодоров Шевченко',
+        sub: '≈1809, с. Сердегівка',
+        badge: 'брат',
+        gen: 8,
+        branch: 'she',
+        ev: 'doc',
+        sideOf: 'mykhailo_sh',
+        relation: 'Молодший брат Михайла Феодорова Шевченка',
+        life: [{ y: '1818–1827', t: 'Записаний у сповідних розписах с. Сердегівка (9 р. у 1818, 18 р. у 1827 у дворі брата Михайла Шевченка).' }],
+        notes: ['Син Феодора Швеця та Матрони.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 328)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-N42L?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1826 р. (DGS 109328196, кадр 853)', url: 'https://www.familysearch.org/ark:/61903/1:1:XW1Z-SZZS?lang=uk' }
+        ]
+      },
+      {
+        id: 'evdokia_yak',
+        name: 'Євдокія Яківна Шевченко',
+        maiden: 'невідоме',
+        sub: '≈1806, с. Сердегівка',
+        gen: 8,
+        branch: 'she',
+        ev: 'doc',
+        relation: '5×прабабуся (мати Симеона Шевченка)',
+        life: [],
+        notes: ['Дружина Михайла Феодорова Шевченка (20 р. у 1826, 45 р. у 1851).'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1851 р. (DGS 109289615, кадр 1284)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4M6-X1J7?lang=uk' }
+        ]
+      },
+      {
+        id: 'lukian_m',
+        name: 'Лукіян Тимофтеєв Майданюк',
+        sub: '≈1787–1791, с. Обозівка-Ягубець',
+        gen: 8,
+        branch: 'mai',
+        ev: 'doc',
+        father: 'tymofii_m',
+        relation: '5×прадід (батько Кузьми Майданюка)',
+        life: [
+          { y: '≈1787–1791', t: 'Орієнтовні роки народження за сповідними розписами (43 роки у 1834, 53 у 1840, 54 у 1841).' },
+          { y: '01.11.1813', t: 'Народження сина Козми (Кузьми) — записаний як підданий поміщика Яна Марковського (DGS 5682242, кадр 355).' },
+          { y: '1833–1841', t: 'Підтверджений у 4 сповідних розписах с. Обозівка (двір № 35 у 1834, № 96 у 1840, № 66 у 1841) разом із дружиною Зеновією Івановою та дітьми Космою, Євдокією (~1824–1826) і Марією (~1832).' }
+        ],
+        notes: ['По батькові «Тимофтеєв» відкриває IX покоління — Тимофтей (Тимофій) Майданюк (≈1750–1760-ті)!'],
+        search: 'Перевірити ранні сповідні розписи 1797–1825 рр. (ЦДІАК Ф. 127 оп. 1015) по с. Обозівка вручну.',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1841 р. (DGS 109478893, кадр 671, двір № 66)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MG-LX4Z?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1834 р. (DGS 109386703, кадр 42, двір № 35)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQLR-LXJM?lang=uk' }
+        ]
+      },
+      {
+        id: 'zenovia_i',
+        name: 'Зеновія Іванова Майданюк',
+        maiden: 'невідоме',
+        sub: '≈1795–1797, с. Обозівка-Ягубець',
+        gen: 8,
+        branch: 'mai',
+        ev: 'doc',
+        relation: '5×прабабуся (мати Кузьми Майданюка)',
+        life: [
+          { y: '≈1795–1797', t: 'Орієнтовний рік народження за сповідними розписами (39 р. у 1834, 43 у 1840, 44 у 1841).' }
+        ],
+        notes: ['Дружина Лукіяна Тимофтеєва Майданюка, мати Кузьми (1813), Євдокії та Марії. Підтверджена сканами 1813 і 1834–1841 рр.'],
+        search: 'Шукати шлюб із Лукіяном (~1810–1812) для її дівочого прізвища.',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1841 р. (DGS 109478893, кадр 671)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MG-LX4Z?lang=uk' }
+        ]
+      },
+
+      // IX — 6×прадіди (XVIII ст.!)
+      {
+        id: 'dymytrii_pechekii',
+        name: 'Димитрій Печекій',
+        sub: 'с. Надточаївка (за по батькові)',
+        gen: 9,
+        branch: 'she',
+        ev: 'doc',
+        pat: true,
+        linkType: 'dot',
+        relation: '6×прадід (батько Тимофія Димитрієва Печекого)',
+        life: [
+          { y: '13.05.1862', t: 'Відомий за по батькові сина Тимофія («Тымофія Димитріева Печекого») та поручителя Євдокима Димитрієва Печекого у шлюбі онуки Васси в с. Надточаївка.' }
+        ],
+        notes: ['Батько Тимофія Печекого (с. Надточаївка).'],
+        search: 'Перевірити сповідні розписи с. Надточаївка 1810–1850-х рр.',
+        sources: [
+          { label: 'Скан: Шлюб онуки Васси 13.05.1862 (DGS 004590091, кадр 683)', url: 'https://www.familysearch.org/ark:/61903/3:1:9396-GK6M-B?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6X79-S3T4&action=view&lang=uk' }
+        ]
+      },
+      {
+        id: 'ioakym_n',
+        name: 'Іоаким (Яким) Емеліянов Нещадим',
+        sub: '≈1788, Сухий Ташлик / Сердегівка',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'emeliyan_n',
+        mother: 'akylyna_n',
+        relation: '6×прадід (спільний предок із Нещадименками)',
+        life: [
+          { y: '1801', t: 'Записаний у сповідному розписі с. Сухий Ташлик (стара назва Сердегівки) у дворі батька Емеліяна Нещадима (DGS 7806870, кадр 95, двір № 46).' },
+          { y: '1818–1831', t: 'У сповідних розписах с. Сердегівка з дружиною Єленою та дітьми: Леонтієм (~1809), Феодором (~1814) і Єфросинією (~1816).' }
+        ],
+        notes: ['Спільний предок вашої родини та роду Рити й Марка Нещадименків.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1801 р., Сухий Ташлик (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-KBLZ?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1818 р., Сердегівка (DGS 7805867, кадр 329)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-8T1W?lang=uk' }
+        ]
+      },
+      {
+        id: 'marfa_em_n',
+        name: 'Марфа Емеліянівна Нещадим',
+        sub: '≈1786, с. Сухий Ташлик',
+        badge: 'сестра',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'ioakym_n',
+        relation: 'Рідна сестра Іоакима Емеліянова Нещадима',
+        life: [{ y: '1801', t: 'Записана у сповідному розписі с. Сухий Ташлик 1801 р. (15 років, DGS 7806870, кадр 95, двір № 46).' }],
+        notes: ['Донька Емеліяна Нещадима та Акилини.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1801 р., Сухий Ташлик (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-KBLZ?lang=uk' }
+        ]
+      },
+      {
+        id: 'elena_n',
+        name: 'Єлена Нещадим',
+        maiden: 'невідоме',
+        sub: '≈1789, с. Сердегівка',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '6×прабабуся (дружина Іоакима)',
+        life: [],
+        notes: ['Дружина Іоакима Емеліянова Нещадима (29 р. у 1818, 36 р. у 1827).'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 329)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-8T1W?lang=uk' }
+        ]
+      },
+      {
+        id: 'trofym_murza',
+        name: 'Трофим Дорофеєв Мурза',
+        sub: '≈1783–1785 – 09.01.1853 • шлюб 02.02.1808',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'dorofei_murza',
+        mother: 'uliana_murza',
+        relation: '6×прадід (батько Савви, Тимофія й Спиридона Мурз)',
+        life: [
+          { y: '1801–1808', t: 'Записаний у сповідних розписах с. Сухий Ташлик у дворі батька Дорофея Мурзи (18 р. у 1801, 25 у 1808).' },
+          { y: '02.02.1808', t: 'Вінчання першим шлюбом («молодикъ», 23 р.) у Покровській церкві м. Бурти з дівицею Ксенією Івановою Коваль (донькою Іоанна Моисеєва Коваля з м. Буртів; підтверджено двома незалежними сканами: ЦДІАК Ф. 127 о. 1012 д. 1294а та ДАЧО Ф. 156 о. 1 д. 2, № 6). Поручителі: Іоанн Корніїв Овчаренко (м. Бурти) та Петро Григоріїв Письменний (с. Сухий Ташлик).' },
+          { y: '1811–1851', t: 'У сповідних розписах с. Сердегівка з дружиною Ксенією Івановою (у 1820–1831 рр. записувався як «Трофим Дорошенко» по батькові Дорофей, у 1834–1851 — знову «Мурза / Мурзенко»).' },
+          { y: '09.01.1853', t: 'Помер у с. Сердегівка (скан DGS 4543343, кадр 293, запис № 2 — вказано вік 80 років). Причина смерті: «Отъ Естественной» (природна смерть / хвороба).' }
+        ],
+        notes: [
+          'Підтверджений неперервним ланцюгом із понад 10 сповідних розписів (1801–1851), двома сканами шлюбу 1808 р. та сканом смерті 1853 р.!',
+          'У метриці 1808 р. по батькові записано фонетично як «Ерофіевъ / Іерофеевъ» (від Дорофеєв).'
+        ],
+        search: '',
+        sources: [
+          { label: 'Скан: Шлюб 02.02.1808, м. Бурти (ЦДІАК DGS 005685767, кадр 78, № 6)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QSQ-G937-D95R-5?view=explore&lang=uk&groupId=TH-1961-29862-40027-43' },
+          { label: 'Скан (2-й прим.): Шлюб 02.02.1808, м. Бурти (ДАЧО DGS 007816978, кадр 17)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSS3-YS4N-N?view=explore&lang=uk&groupId=M9M2-8XQ' },
+          { label: 'Скан: Сповідний розпис 1801 р., Сухий Ташлик (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-4W2R?lang=uk' },
+          { label: 'Скан: Смерть 09.01.1853 (DGS 4543343, кадр 293, № 2)', url: 'https://www.familysearch.org/ark:/61903/1:1:Q2QJ-QBVX?lang=uk' }
+        ]
+      },
+      {
+        id: 'ksenia_i_murza',
+        name: 'Ксенія Іванова Мурза',
+        maiden: 'Коваль',
+        sub: '≈1789–1790, м. Бурти • шлюб 02.02.1808',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'ioann_koval',
+        mother: 'matrona_koval',
+        relation: '6×прабабуся (мати Савви Трофимова Мурзи)',
+        life: [
+          { y: '1806', t: 'Записана у сповідному розписі м. Бурти 1806 р. (17 років, ДАЧО Ф. 156 о. 1 д. 11, DGS 007812454 Sub2, кадр 12) у дворі батька Івана Коваля та матері Матрони разом із братами Тимофієм, Григорієм і Стефаном.' },
+          { y: '02.02.1808', t: 'Вінчання першим шлюбом (дівиця, 18–19 р.) у Покровській церкві м. Бурти з Трофимом Мурзенком: «Мѣстечка Буртъ жителя Іоана Моисеева сына Коваля дочь» (ЦДІАК DGS 005685767, кадр 78; ДАЧО DGS 007816978, кадр 17).' },
+          { y: '1811–1841', t: 'Записана в метриці Євгенії (04.01.1811) та у сповідних розписах с. Сердегівка 1816–1841 рр. (60 р. у 1841).' }
+        ],
+        notes: [
+          'Дівоче прізвище Коваль (м. Бурти) підтверджено двома незалежними сканами шлюбу 1808 р. та сповідним розписом 1806 р.!',
+          'Дружина Трофима Дорофеєва Мурзи, мати Савви, Тимофія, Петра, Іоанна, Спиридона, Сигклитикії та Євгенії.'
+        ],
+        search: '',
+        sources: [
+          { label: 'Скан: Шлюб 02.02.1808, м. Бурти (ЦДІАК DGS 005685767, кадр 78, № 6)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QSQ-G937-D95R-5?view=explore&lang=uk&groupId=TH-1961-29862-40027-43' },
+          { label: 'Скан (2-й прим.): Шлюб 02.02.1808, м. Бурти (ДАЧО DGS 007816978, кадр 17)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSS3-YS4N-N?view=explore&lang=uk&groupId=M9M2-8XQ' },
+          { label: 'Скан: Сповідний розпис м. Бурти 1806 р. (DGS 007812454 Sub2, кадр 12)', url: 'https://www.familysearch.org/uk/search/catalog/film?dgs=007812454&cat=koha:1779895&i=0' }
+        ]
+      },
+      {
+        id: 'tymofii_i_koval',
+        name: 'Тимофій (Филимон) Іванов Коваль',
+        sub: '≈1784–1787, м. Бурти',
+        badge: 'брат',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'ksenia_i_murza',
+        relation: 'Старший брат Ксенії Іванівни Коваль',
+        life: [
+          { y: '1806–1810', t: 'У сповідних розписах м. Бурти (19 р. у 1806, 23 у 1810 з дружиною Марією 20 р. і донькою Маврою 1 р.).' },
+          { y: '01.03.1816', t: 'У ревізькій казці м. Бурти (DGS 007812214 Sub4, кадр 21, сім’я № 68) записаний як «1й Сынъ Филимонъ» (32 р., дружина Марія 29, донька Матрона 5).' }
+        ],
+        notes: ['Син Іоанна Моисеєва Коваля та Матрони.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Ревізька казка м. Бурти 1816 р. (DGS 007812214 Sub4, кадр 21)', url: 'https://www.familysearch.org/uk/search/catalog/film?dgs=007812214&cat=koha:1193946&i=0' }
+        ]
+      },
+      {
+        id: 'hryhorii_i_koval',
+        name: 'Григорій Іванов Коваль',
+        sub: '≈1791–1793, м. Бурти',
+        badge: 'брат',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'ksenia_i_murza',
+        relation: 'Брат Ксенії Іванівни Коваль',
+        life: [{ y: '1806–1810', t: 'У сповідних розписах м. Бурти (13 р. у 1806, 19 у 1810).' }],
+        notes: ['Син Іоанна Моисеєва Коваля та Матрони.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис м. Бурти 1806 р. (DGS 007812454 Sub2, кадр 12)', url: 'https://www.familysearch.org/uk/search/catalog/film?dgs=007812454&cat=koha:1779895&i=0' }
+        ]
+      },
+      {
+        id: 'stefan_i_koval',
+        name: 'Стефан (Степан) Іванов Коваль',
+        sub: '≈1792–1795 – 1813, м. Бурти',
+        badge: 'брат',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'ksenia_i_murza',
+        relation: 'Молодший брат Ксенії Іванівни Коваль',
+        life: [
+          { y: '1806–1810', t: 'У сповідних розписах м. Бурти (11 р. у 1806, 15 у 1810).' },
+          { y: '1813', t: 'Помер у 1813 р. (позначка в ревізькій казці м. Бурти 1816 р.: «2й Сынъ Степанъ, 19 л. у 1811, Умеръ въ 1813 году»).' }
+        ],
+        notes: ['Син Іоанна Моисеєва Коваля та Матрони.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Ревізька казка м. Бурти 1816 р. (DGS 007812214 Sub4, кадр 21)', url: 'https://www.familysearch.org/uk/search/catalog/film?dgs=007812214&cat=koha:1193946&i=0' }
+        ]
+      },
+      {
+        id: 'konstantyn_dumenko',
+        name: 'Константин Павлов Душейко (Думенко)',
+        sub: '≈1781–1782 – 08.01.1844, с. Сигнаївка',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'pavlo_dusheiko',
+        relation: '6×прадід (батько Марії Константинової Думенко)',
+        life: [
+          { y: '1806', t: 'У сповідному розписі с. Сигнаївка 1806 р. (ЦДІАК Ф. 127 о. 1015 д. 173, DGS 007809444, кадр 437, двір № 130) записаний у дворі старшого брата Прокопа Душейка (30 р.): «братъ Его Кость Душейко» (26 р.), жена Анна (20 р.), донька Любовка (1 р.).' },
+          { y: '1810', t: 'У сповідному розписі с. Сигнаївка 1810 р. (DGS 007805835, кадр 212) записаний як «Кость Душенко» (27 р.) із 1-ю дружиною Анною (20 р.) у дворі брата Прокопа Душенка (33 р.).' },
+          { y: '1817–1822', t: 'Сповідні розписи с. Сигнаївка (36 р. у 1817, 41 у 1822) з 1-ю дружиною Анною та дітьми.' },
+          { y: '1828–1842', t: 'У 2-му шлюбі з Параскевою Петровою (сповідки 1828, 1833, 1841, 1842; двір № 79–88; у 1833–1842 чітко записаний «Константинъ Павловъ Душейко»).' },
+          { y: '08.01.1844', t: 'Помер у с. Сигнаївка (похований 10.01.1844), 62 роки (DGS 007816557 Sub5, кадр 355, № 2): «Сигнаевскій житель Крестьянинъ Константинъ Павловъ Душейко». Причина смерті: «отъ натуральной» (природна смерть / хвороба).' }
+        ],
+        notes: [
+          'У метриках і сповідках с. Сигнаївка його прізвище фігурує у варіантах Душейко / Душенко / Дуженко / Думенко.',
+          'Підтверджений 8 сповідними розписами (1806–1842), метриками дітей (1829, 1833, 1850) і сканом смерті 1844 р.!'
+        ],
+        search: '',
+        sources: [
+          { label: 'Скан: Смерть 08.01.1844, Сигнаївка (DGS 007816557, кадр 355, № 2)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSW-76PZ?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6VTJ-F6YS&action=view&lang=uk' },
+          { label: 'Скан: Сповідний розпис 1842 р., Сигнаївка (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9X-PQ88-Y?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AXQT6-FPLN&action=view&lang=uk' },
+          { label: 'Скан: Сповідний розпис 1806 р., Сигнаївка (DGS 007809444, кадр 437)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9L-T34R-4?view=explore&lang=uk' }
+        ]
+      },
+      {
+        id: 'prokip_p_dush',
+        name: 'Прокоп Душенко',
+        sub: '≈1777, с. Сигнаївка',
+        badge: 'брат',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'konstantyn_dumenko',
+        relation: 'Старший брат Константина Павлова Душейка',
+        life: [{ y: '1806–1810', t: 'У сповідних розписах с. Сигнаївка (33 р. у 1810 р. з дружиною Устиною 30 р., у тому ж дворі живе брат Кость 27 р.).' }],
+        notes: ['Брат Константина Павлова Душейка.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1810 р. (DGS 007805835, кадр 212)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS92-Y91F-Q?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AXQL7-DB5X&action=view&lang=uk' }
+        ]
+      },
+      {
+        id: 'paraskeva_p_dush',
+        name: 'Параскева Петрова Душейко',
+        maiden: 'невідоме',
+        sub: '≈1781–1796, с. Сигнаївка (2-га дружина)',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '6×прабабуся (мати Марії Константинової Думенко)',
+        life: [
+          { y: '1828–1842', t: 'Записана як 2-га дружина Константина Павлова Душейка у сповідних розписах с. Сигнаївка (45 р. у 1828, 52 у 1833, 48 у 1841, 46 у 1842) та в метриках народження дітей Іоанна (14.11.1829) і Євдокії (23.02.1833).' }
+        ],
+        notes: ['Мати Іоанна (1829), Марії (≈1830–1831), Євдокії (1833) та Ксенії (≈1836).'],
+        search: 'Метричні книги шлюбів с. Сигнаївка за 1823–1827 рр. (коли відбувся 2-й шлюб Константина) на FamilySearch відсутні.',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1842 р., Сигнаївка (DGS 007799516, кадр 461)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS9X-PQ88-Y?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3AXQT6-FPLN&action=view&lang=uk' },
+          { label: 'Скан: Народження доньки Євдокії 23.02.1833 (DGS 007816557)', url: 'https://www.familysearch.org/ark:/61903/1:1:6VT8-R31L?lang=uk' }
+        ]
+      },
+      {
+        id: 'antonii_d_murza',
+        name: 'Антоній Дорофеєв Мурза',
+        sub: '≈1785, Сухий Ташлик / Сердегівка',
+        badge: 'брат',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'trofym_murza',
+        relation: 'Брат Трофима Дорофеєва Мурзи',
+        life: [{ y: '1801–1816', t: 'Записаний у сповідних розписах с. Сухий Ташлик / Сердегівка (16 р. у 1801, 31 у 1816).' }],
+        notes: ['Син Дорофея Романова Мурзи та Уліяни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1801 р. (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-4W2R?lang=uk' }]
+      },
+      {
+        id: 'ioann_d_murza',
+        name: 'Іоанн Дорофеєв Мурза',
+        sub: '≈1789, Сухий Ташлик',
+        badge: 'брат',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'trofym_murza',
+        relation: 'Брат Трофима Дорофеєва Мурзи',
+        life: [{ y: '1801–1806', t: 'Записаний у сповідних розписах (12 р. у 1801, 18 у 1806).' }],
+        notes: ['Син Дорофея Романова Мурзи та Уліяни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1801 р. (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-4W2R?lang=uk' }]
+      },
+      {
+        id: 'uliana_d_murza',
+        name: 'Уліяна Дорофеївна Мурза',
+        sub: '≈1796, Сухий Ташлик',
+        badge: 'сестра',
+        gen: 9,
+        branch: 'nes',
+        ev: 'doc',
+        sideOf: 'trofym_murza',
+        relation: 'Сестра Трофима Дорофеєва Мурзи',
+        life: [{ y: '1801–1806', t: 'Записана у сповідних розписах (5 р. у 1801, 11 у 1806).' }],
+        notes: ['Донька Дорофея Романова Мурзи та Уліяни.'],
+        search: '',
+        sources: [{ label: 'Скан: Сповідний розпис 1801 р. (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-4W2R?lang=uk' }]
+      },
+      {
+        id: 'feodor_shvets',
+        name: 'Феодор Швець (→ Шевченко)',
+        sub: '≈1770, с. Сердегівка',
+        gen: 9,
+        branch: 'she',
+        ev: 'doc',
+        relation: '6×прадід (засновник прізвища Шевченко)',
+        life: [
+          { y: '1818–1820', t: 'Записаний у сповідних розписах с. Сердегівка (48–50 р., двір № 21) як «Феодоръ Швецъ» із дружиною Матроною (45) та дітьми: Ілія (17), Михайло (16), Параскева (11), Василій (9).' }
+        ],
+        notes: ['Його сини між 1820 і 1826 рр. стали писатися під прізвищем Шевченко («діти Швеця») — так у документах зафіксовано народження вашого родового прізвища!'],
+        search: 'Перевірити ранні сповідні розписи с. Сухий Ташлик 1795–1815 рр.',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 328, двір № 21)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-N42L?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1820 р. (DGS 7804152)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5F-J1J2?lang=uk' }
+        ]
+      },
+      {
+        id: 'matrona_sh',
+        name: 'Матрона Швець',
+        maiden: 'невідоме',
+        sub: '≈1773, с. Сердегівка',
+        gen: 9,
+        branch: 'she',
+        ev: 'doc',
+        relation: '6×прабабуся (дружина Феодора Швеця)',
+        life: [],
+        notes: ['Дружина Феодора Швеця (45 р. у 1818 р.).'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 328)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-N42L?lang=uk' }
+        ]
+      },
+      {
+        id: 'tymofii_m',
+        name: 'Тимофтей (Тимофій) Майданюк',
+        sub: '≈1750–1760-ті, с. Обозівка (за по батькові)',
+        gen: 9,
+        branch: 'mai',
+        ev: 'fam',
+        pat: true,
+        linkType: 'dot',
+        relation: '6×прадід (батько Лукіяна Майданюка)',
+        life: [],
+        notes: ['Найдавніший знайдений предок у гілці Майданюк — відомий за по батькові сина «Лукіянъ Тимофтеевъ Майданюкъ» (сповідні розписи 1840–1841 рр., с. Обозівка-Ягубець).'],
+        search: 'Неіндексовані сповідні розписи 1797–1815 рр. та метрична книга с. Обозівка 1763–1802 рр. (ЦДІАК Ф. 127 оп. 1012 спр. 356)!',
+        sources: []
+      },
+
+      // X — 7×прадіди (середина XVIII ст.!)
+      {
+        id: 'emeliyan_n',
+        name: 'Емеліян (Євтимеян) Нещадим',
+        sub: '≈1747–1748 – 1827/31, Сухий Ташлик / Сердегівка',
+        gen: 10,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '7×прадід (найдавніший знайдений предок!)',
+        life: [
+          { y: '≈1747–1748', t: 'Орієнтовні роки народження (70 р. у 1818, 73 у 1820, 80 у 1827).' },
+          { y: '1801', t: 'Зафіксований у сповідному розписі с. Сухий Ташлик (DGS 7806870, кадр 95, двір № 46) із дружиною Акилиною та дітьми Іоакимом і Марфою.' },
+          { y: '1818–1827', t: 'Сповідні розписи с. Сердегівка (двори № 25, 23, 29).' },
+          { y: '1827–1831', t: 'Помер (у сповідному розписі 1831 р. його дружина Акилина записана вже як вдова «Акилина Нещадимиха»).' }
+        ],
+        notes: ['Найдавніший документально підтверджений предок у вашому родовому дереві — жив ще за часів Гетьманщини / Коліївщини!'],
+        search: 'Перевірити метрики 1786–1790-х рр. (ЦДІАК Ф. 127) по с. Сухий Ташлик.',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1801 р., Сухий Ташлик (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-KBLZ?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1827 р., Сердегівка (DGS 109324875, кадр 864)', url: 'https://www.familysearch.org/ark:/61903/1:1:X4MN-RXBP?lang=uk' }
+        ]
+      },
+      {
+        id: 'akylyna_n',
+        name: 'Акилина Нещадим',
+        maiden: 'невідоме',
+        sub: '≈1753, Сухий Ташлик / Сердегівка',
+        gen: 10,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '7×прабабуся (дружина Емеліяна Нещадима)',
+        life: [
+          { y: '1801–1831', t: 'Підтверджена у 5 сповідних розписах (65 р. у 1818, 74 у 1827; у 1831 р. записана як вдова «Акилина Нещадимиха»).' }
+        ],
+        notes: ['Дружина Емеліяна Нещадима.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Сповідний розпис 1818 р. (DGS 7805867, кадр 329)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQL4-8T1W?lang=uk' }
+        ]
+      },
+      {
+        id: 'dorofei_murza',
+        name: 'Дорофей (Дорош) Романов Мурза',
+        sub: '≈1752 – 16.07.1818, Сухий Ташлик / Сердегівка',
+        gen: 10,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'roman_murza',
+        mother: 'ahafia_murza',
+        relation: '7×прадід (батько Трофима Мурзи)',
+        life: [
+          { y: '≈1752', t: 'Орієнтовний рік народження (48 р. у 1801, 64 у 1816, 66 на момент смерті).' },
+          { y: '1801–1816', t: 'Голова двору № 47 у с. Сухий Ташлик (прямо поруч із двором № 46 Емеліяна Нещадима!) та двору № 26 у с. Сердегівка.' },
+          { y: '16.07.1818', t: 'Помер у с. Сердегівка (скан DGS 5684192, кадр 38, запис № 8): «у романа мурзы и жены его агафии сынъ дорофей умрѣ коему лѣтъ 66». Причина смерті: «Тура-» (скорочено від «натуральної» — природна смерть).' }
+        ],
+        notes: ['Саме запис про його смерть 1818 р. зберіг імена обох його батьків — Романа Мурзи та Агафії (XI покоління)!'],
+        search: '',
+        sources: [
+          { label: 'Скан: Смерть 16.07.1818 (DGS 5684192, кадр 38, № 8)', url: 'https://www.familysearch.org/ark:/61903/1:1:6X7R-1466?lang=uk' },
+          { label: 'Скан: Сповідний розпис 1801 р. (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-4W2R?lang=uk' }
+        ]
+      },
+      {
+        id: 'uliana_murza',
+        name: 'Уліяна Мурза',
+        maiden: 'невідоме',
+        sub: '≈1755–1758, Сухий Ташлик / Сердегівка',
+        gen: 10,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '7×прабабуся (дружина Дорофея Мурзи)',
+        life: [{ y: '1801–1816', t: 'Підтверджена у сповідних розписах 1801, 1806, 1808, 1816 рр. (46 р. у 1801, 58 у 1816).' }],
+        notes: ['Дружина Дорофея Романова Мурзи, мати Трофима, Антонія, Іоанна, Уліяни, Матрони та Домникії.'],
+        search: 'Метрики шлюбів с. Сухий Ташлик за 1770–1780-ті рр. на FamilySearch відсутні.',
+        sources: [{ label: 'Скан: Сповідний розпис 1801 р. (DGS 7806870, кадр 95)', url: 'https://www.familysearch.org/ark:/61903/1:1:XQ5Y-4W2R?lang=uk' }]
+      },
+      {
+        id: 'pavlo_dusheiko',
+        name: 'Павло Душейко',
+        sub: 'с. Сигнаївка (за по батькові)',
+        gen: 10,
+        branch: 'nes',
+        ev: 'doc',
+        pat: true,
+        linkType: 'dot',
+        relation: '7×прадід (батько Константина Павлова Душейка)',
+        life: [
+          { y: '1833–1844', t: 'Ім’я батька «Павлов» документально підтверджене на 4 сканах сина Константина Павлова Душейка (сповідні розписи с. Сигнаївка 1833, 1841, 1842 та запис про смерть 08.01.1844).' }
+        ],
+        notes: [
+          'Зв’язок позначено пунктиром: саме ім’я «Павло» підтверджене по батькові сина, але ототожнення з конкретним 80-річним Павлом Душейком зі сповідного розпису Сигнаївки 1806 р. (який жив із дружиною Катериною та сином Ігнатом) ще не доведено.'
+        ],
+        search: 'Перевірити раніші сповідні розписи (1795–1805) та ревізьку казку 1795 р. с. Сигнаївка, щоб знайти Константина і Прокопа в дворі батька Павла.',
+        sources: [
+          { label: 'Скан: Смерть сина Константина Павлова 08.01.1844 (DGS 007816557, кадр 355)', url: 'https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSSW-76PZ?view=index&personArk=%2Fark%3A%2F61903%2F1%3A1%3A6VTJ-F6YS&action=view&lang=uk' }
+        ]
+      },
+      {
+        id: 'ioann_koval',
+        name: 'Іоанн Моисеєв Коваль',
+        sub: '≈1754 – 28.05.1841, м. Бурти',
+        gen: 10,
+        branch: 'nes',
+        ev: 'doc',
+        father: 'moisei_koval',
+        relation: '7×прадід (батько Ксенії Іванової Коваль)',
+        life: [
+          { y: '1806–1810', t: 'Записаний у сповідних розписах м. Бурти (52 р. у 1806, 56 у 1810; ДАЧО Ф. 156 о. 1 д. 11–12, DGS 007812454) разом із дружиною Матроною та дітьми Тимофієм, Григорієм, Стефаном і Ксенією.' },
+          { y: '02.02.1808', t: 'Названий у записі про шлюб доньки Ксенії (18–19 р.) з Трофимом Мурзенком у Покровській церкві м. Бурти: «Мѣстечка Буртъ жителя Іоана Моисеева сына Коваля дочь».' },
+          { y: '01.03.1816', t: 'Записаний у ревізькій казці м. Бурти (DGS 007812214 Sub4, кадр 21, сім’я № 68, маєток ген.-майора Олексія Петрова Орлова): «Иванъ Моисеевъ Ковалъ» (46 р. у 1811 / 50 у 1816), жена Матрона (45 р.).' },
+          { y: '28.05.1841', t: 'Помер у м. Бурти (похований 30.05.1841) у віці 87 років (ЦДІАК Ф. 127 о. 1012 д. 2054, арк. 287, № 4; DGS 004348627, кадр 283): «Мѣстечка Буртъ Житель крестьянинъ Иванъ мойсеевъ Ковалъ — 87». Причина смерті: «отъ натуральной болѣзни» (природна хвороба / старість).' }
+        ],
+        notes: ['Прожив 87 років! Підтверджений двома сканами шлюбу 1808 р., сповідками 1806/1810 рр., ревізькою казкою 1816 р. та сканом смерті 1841 р.'],
+        search: '',
+        sources: [
+          { label: 'Скан: Смерть 28.05.1841, м. Бурти (DGS 004348627, кадр 283, № 4)', url: 'https://www.familysearch.org/ark:/61903/3:1:S3HT-DCB3-MRK?view=explore&lang=uk' },
+          { label: 'Скан: Шлюб доньки Ксенії 02.02.1808 (ЦДІАК DGS 005685767, кадр 78)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QSQ-G937-D95R-5?view=explore&lang=uk&groupId=TH-1961-29862-40027-43' },
+          { label: 'Скан: Ревізька казка м. Бурти 1816 р. (DGS 007812214 Sub4, кадр 21)', url: 'https://www.familysearch.org/uk/search/catalog/film?dgs=007812214&cat=koha:1193946&i=0' }
+        ]
+      },
+      {
+        id: 'matrona_koval',
+        name: 'Матрона Коваль',
+        maiden: 'невідоме',
+        sub: '≈1763–1771, м. Бурти',
+        gen: 10,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '7×прабабуся (мати Ксенії Іванової Коваль)',
+        life: [
+          { y: '1806–1816', t: 'Записана як дружина Іоанна Моисеєва Коваля у сповідних розписах м. Бурти 1806 (43 р.) і 1810 (47 р.) та в ревізькій казці 01.03.1816 р. (45 р., DGS 007812214 Sub4, кадр 21).' }
+        ],
+        notes: ['Мати Тимофія (Филимона), Ксенії (≈1789), Григорія та Стефана Ковалів.'],
+        search: 'Метричні книги м. Бурти на FamilySearch починаються лише з 1801 р., тому її шлюб (~1786) онлайн відсутній.',
+        sources: [
+          { label: 'Скан: Ревізька казка м. Бурти 1816 р. (DGS 007812214 Sub4, кадр 21)', url: 'https://www.familysearch.org/uk/search/catalog/film?dgs=007812214&cat=koha:1193946&i=0' },
+          { label: 'Скан: Сповідний розпис м. Бурти 1806 р. (DGS 007812454 Sub2, кадр 12)', url: 'https://www.familysearch.org/uk/search/catalog/film?dgs=007812454&cat=koha:1779895&i=0' }
+        ]
+      },
+
+      // XI — 8×прадіди (початок XVIII ст. — ≈1720–1730-ті!)
+      {
+        id: 'moisei_koval',
+        name: 'Моисей Коваль',
+        sub: '≈1720–1734, м. Бурти (за по батькові)',
+        gen: 11,
+        branch: 'nes',
+        ev: 'doc',
+        pat: true,
+        linkType: 'dot',
+        relation: '8×прадід (батько Іоанна Моисеєва Коваля)',
+        life: [
+          { y: '1808–1841', t: 'Відомий за по батькові сина на трьох незалежних документах м. Бурти: шлюб онуки Ксенії (02.02.1808), ревізька казка 1816 р. та смерть сина Івана 28.05.1841 р. (87 р., нар. ≈1754).' }
+        ],
+        notes: ['Друга гілка в дереві, що сягає XI покоління (XVIII ст.)!'],
+        search: 'На FamilySearch книги м. Бурти починаються з 1801/1806 рр. (1795 ревізія відсутня онлайн), тому його особисті записи збережені лише в неоцифрованих фондах ЦДІАК.',
+        sources: [
+          { label: 'Скан: Смерть сина Івана Мойсеєва 28.05.1841 (DGS 004348627, кадр 283)', url: 'https://www.familysearch.org/ark:/61903/3:1:S3HT-DCB3-MRK?view=explore&lang=uk' },
+          { label: 'Скан: Шлюб онуки Ксенії 02.02.1808 (ЦДІАК DGS 005685767, кадр 78)', url: 'https://www.familysearch.org/ark:/61903/3:1:3QSQ-G937-D95R-5?view=explore&lang=uk&groupId=TH-1961-29862-40027-43' }
+        ]
+      },
+      {
+        id: 'roman_murza',
+        name: 'Роман Мурза',
+        sub: '≈1720–1730-ті, Сухий Ташлик / Сердегівка',
+        gen: 11,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '8×прадід (найдавніший предок у дереві!)',
+        life: [
+          { y: '16.07.1818', t: 'Названий у записі про смерть 66-річного сина Дорофея (DGS 5684192, кадр 38, № 8): «у романа мурзы и жены его агафии сынъ дорофей умрѣ коему лѣтъ 66».' }
+        ],
+        notes: ['Найдавніший документально підтверджений предок у всьому вашому родовому дереві — початок XVIII століття!'],
+        search: '',
+        sources: [
+          { label: 'Скан: Смерть сина Дорофея 16.07.1818 (DGS 5684192, кадр 38)', url: 'https://www.familysearch.org/ark:/61903/1:1:6X7R-1466?lang=uk' }
+        ]
+      },
+      {
+        id: 'ahafia_murza',
+        name: 'Агафія Мурза',
+        maiden: 'невідоме',
+        sub: '≈1720–1730-ті, Сухий Ташлик / Сердегівка',
+        gen: 11,
+        branch: 'nes',
+        ev: 'doc',
+        relation: '8×прабабуся (дружина Романа Мурзи)',
+        life: [
+          { y: '16.07.1818', t: 'Названа в записі про смерть сина Дорофея: «у романа мурзы и жены его агафии сынъ дорофей умрѣ».' }
+        ],
+        notes: ['Найдавніша документально підтверджена прабабуся у вашому родовому дереві!'],
+        search: '',
+        sources: [
+          { label: 'Скан: Смерть сина Дорофея 16.07.1818 (DGS 5684192, кадр 38)', url: 'https://www.familysearch.org/ark:/61903/1:1:6X7R-1466?lang=uk' }
+        ]
+      }
+    ];
+
+    const byId = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+    const sidesByOwner = {};
+    PEOPLE.forEach(p => {
+      if (p.sideOf) {
+        (sidesByOwner[p.sideOf] ||= []).push(p);
+      }
+    });
+
+    // Layout constants (matching rushnyk proportions, collision-free)
+    const CARD_W = 256;
+    const CARD_H = 114;
+    const SIB_H = 92;
+    const SIB_GAP = 10;
+    const SIB_TOP_OFFSET = 34;
+    const COL_GAP = 66;
+    const COL_PITCH = CARD_W + COL_GAP; // 322px
+    const PAD_X = 28;
+    const PAD_Y = 28;
+    const LEAF_GAP = 28;
+
+    // App state
+    const collapsed = new Set();        // person IDs whose ancestors are collapsed
+    const expandedSides = new Set(['anna_k']); // сестра Марія видима одразу під карткою Анни
+    let showAllSides = false;
+    let selectedId = 'anna_k';
+    let viewMode = 'tree';
+
+    // Pan & Zoom state
+    let scale = 0.78;
+    let tx = 18;
+    let ty = 18;
+    let isDragging = false;
+    let dragX = 0, dragY = 0;
+
+    // Recursive left-to-right pedigree layout (strictly collision-free per column!)
+    function layoutTree(rootId) {
+      const positions = {};
+      const edges = [];
+      const colBottom = {};
+      let cursorY = PAD_Y;
+
+      function getSideList(id) {
+        const list = sidesByOwner[id] || [];
+        return (showAllSides || expandedSides.has(id)) ? list : [];
+      }
+
+      function sideBlockHeight(id) {
+        const hasToggle = Boolean((sidesByOwner[id] || []).length);
+        const list = getSideList(id);
+        if (!list.length) return hasToggle ? 28 : 0;
+        return SIB_TOP_OFFSET + list.length * (SIB_H + SIB_GAP);
+      }
+
+      function place(id, depth) {
+        const p = byId[id];
+        if (!p) return null;
+        const x = PAD_X + depth * COL_PITCH;
+        const hasParents = Boolean(p.father || p.mother);
+        const isCollapsed = collapsed.has(id);
+        const minColY = colBottom[depth] ?? PAD_Y;
+
+        let y;
+        if (hasParents && !isCollapsed) {
+          const fPos = p.father ? place(p.father, depth + 1) : null;
+          const mPos = p.mother ? place(p.mother, depth + 1) : null;
+          if (fPos && mPos) {
+            y = (fPos.y + mPos.y) / 2;
+          } else if (fPos) {
+            y = fPos.y;
+          } else {
+            y = mPos.y;
+          }
+          if (y < minColY) y = minColY;
+
+          if (fPos) edges.push({ from: id, to: p.father, branch: byId[p.father].branch, style: byId[p.father].linkType || 'solid' });
+          if (mPos) edges.push({ from: id, to: p.mother, branch: byId[p.mother].branch, style: byId[p.mother].linkType || 'solid' });
+        } else {
+          y = Math.max(cursorY, minColY);
+        }
+
+        const blockBottom = y + CARD_H + sideBlockHeight(id) + LEAF_GAP;
+        colBottom[depth] = blockBottom;
+        if (blockBottom > cursorY) cursorY = blockBottom;
+
+        positions[id] = { x, y, depth, isSide: false };
+
+        // Position side cards directly underneath, indented +20px
+        const sides = getSideList(id);
+        sides.forEach((sp, idx) => {
+          const sx = x + 20;
+          const sy = y + CARD_H + SIB_TOP_OFFSET + idx * (SIB_H + SIB_GAP);
+          positions[sp.id] = { x: sx, y: sy, depth, isSide: true };
+          edges.push({ from: id, to: sp.id, branch: sp.branch, style: sp.linkType || 'side', isSideEdge: true });
+        });
+
+        return positions[id];
+      }
+
+      place(rootId, 0);
+
+      let maxX = 0, maxY = 0;
+      Object.values(positions).forEach(pos => {
+        maxX = Math.max(maxX, pos.x + CARD_W + 60);
+        maxY = Math.max(maxY, pos.y + CARD_H + 60);
+      });
+
+      return { positions, edges, width: maxX, height: maxY };
+    }
+
+    const stage = document.getElementById('tree-stage');
+    const svg = document.getElementById('tree-svg');
+    const nodesEl = document.getElementById('tree-nodes');
+    const gensTrack = document.getElementById('tree-gens-track');
+    const treeView = document.getElementById('tree-view');
+
+    let currentLayout = null;
+
+    function applyTransform() {
+      stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      gensTrack.style.transform = `translateX(${tx}px) scaleX(${scale})`;
+      // Keep gen label text unstretched by scaling positions directly instead
+      renderGenHeader();
+    }
+
+    function renderGenHeader() {
+      gensTrack.style.transform = 'none';
+      gensTrack.innerHTML = '';
+      const colW = COL_PITCH * scale;
+      const showWords = colW >= 138;
+      for (let g = 1; g <= 11; g++) {
+        const colX = tx + (PAD_X + (g - 1) * COL_PITCH) * scale;
+        const div = document.createElement('div');
+        div.className = 'gen-col';
+        div.style.left = `${colX}px`;
+        div.style.maxWidth = `${Math.max(26, colW - 8)}px`;
+        div.style.overflow = 'hidden';
+        div.style.textOverflow = 'ellipsis';
+        div.title = `${GEN_LABELS[g][0]} — ${GEN_LABELS[g][1]}`;
+        div.innerHTML = showWords
+          ? `<b>${GEN_LABELS[g][0]}</b> <span>${GEN_LABELS[g][1]}</span>`
+          : `<b>${GEN_LABELS[g][0]}</b>`;
+        gensTrack.appendChild(div);
+      }
+    }
+
+    function renderTree() {
+      currentLayout = layoutTree('anna_k');
+      const { positions, edges, width, height } = currentLayout;
+
+      stage.style.width = `${width}px`;
+      stage.style.height = `${height}px`;
+      svg.setAttribute('width', width);
+      svg.setAttribute('height', height);
+      svg.innerHTML = '';
+      nodesEl.innerHTML = '';
+
+      const ns = 'http://www.w3.org/2000/svg';
+
+      // Draw orthogonal edges
+      edges.forEach(e => {
+        const a = positions[e.from];
+        const b = positions[e.to];
+        if (!a || !b) return;
+        const path = document.createElementNS(ns, 'path');
+        const color = (BRANCHES[e.branch] || BRANCHES.luk).css;
+
+        if (e.isSideEdge) {
+          const x1 = a.x + 10;
+          const y1 = a.y + CARD_H;
+          const y2 = b.y + SIB_H / 2;
+          const x2 = b.x;
+          path.setAttribute('d', `M ${x1} ${y1} V ${y2} H ${x2}`);
+          path.setAttribute('stroke', color);
+          path.setAttribute('stroke-width', '1.4');
+          if (e.style === 'step') path.setAttribute('stroke-dasharray', '12 4 2 4');
+        } else {
+          const x1 = a.x + CARD_W;
+          const y1 = a.y + CARD_H / 2;
+          const midX = x1 + COL_GAP / 2;
+          const x2 = b.x;
+          const y2 = b.y + CARD_H / 2;
+          path.setAttribute('d', `M ${x1} ${y1} H ${midX} V ${y2} H ${x2}`);
+          path.setAttribute('stroke', color);
+          path.setAttribute('stroke-width', '1.6');
+          path.setAttribute('stroke-linecap', 'square');
+          if (e.style === 'dash') path.setAttribute('stroke-dasharray', '7 5');
+          if (e.style === 'dot') {
+            path.setAttribute('stroke-dasharray', '1.5 5.5');
+            path.setAttribute('stroke-linecap', 'round');
+          }
+        }
+        svg.appendChild(path);
+      });
+
+      // Draw cards & toggles
+      Object.entries(positions).forEach(([id, pos]) => {
+        const p = byId[id];
+        const br = BRANCHES[p.branch] || BRANCHES.luk;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'n' + (p.pat ? ' pat' : '') + (pos.isSide ? ' sib' : '') + (id === selectedId ? ' on' : '');
+        btn.style.left = `${pos.x}px`;
+        btn.style.top = `${pos.y}px`;
+        btn.style.setProperty('--c', br.css);
+        btn.dataset.id = id;
+
+        const badgeHtml = p.badge ? `<em class="bg${p.badgeMay ? ' may' : ''}">${p.badge}</em>` : '';
+        const evTitle = EVIDENCE_TEXT[p.ev] || '';
+        const avaHtml = p.avatar ? `<img class="ava" src="${p.avatar}" alt="${p.name}" />` : '';
+        const maidenHtml = p.maiden ? `<div class="maiden-line">дівоче: ${p.maiden}</div>` : '';
+
+        btn.innerHTML = `
+          <i class="d ${p.ev}" title="${evTitle}"></i>
+          ${avaHtml}
+          <div class="ntxt">
+            <b>${p.name}</b>
+            ${maidenHtml}
+            <small>${badgeHtml}${p.sub || ''}</small>
+          </div>
+        `;
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          selectPerson(id);
+        });
+        nodesEl.appendChild(btn);
+
+        // Ancestor collapse/expand toggle [−] / [+]
+        if (!pos.isSide && (p.father || p.mother)) {
+          const isCol = collapsed.has(id);
+          const t = document.createElement('button');
+          t.type = 'button';
+          t.className = 't';
+          t.style.left = `${pos.x + CARD_W + COL_GAP / 2 - 13}px`;
+          t.style.top = `${pos.y + CARD_H / 2 - 13}px`;
+          t.setAttribute('aria-expanded', String(!isCol));
+          t.title = isCol ? 'Розгорнути предків' : 'Згорнути предків';
+          t.textContent = isCol ? '+' : '−';
+          t.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (collapsed.has(id)) collapsed.delete(id);
+            else collapsed.add(id);
+            renderTree();
+          });
+          nodesEl.appendChild(t);
+        }
+
+        // Per-card sibling/side toggle ("рідня +N")
+        const sides = sidesByOwner[id];
+        if (!pos.isSide && sides && sides.length) {
+          const isOpen = showAllSides || expandedSides.has(id);
+          const sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'sib-btn';
+          sb.style.left = `${pos.x + 20}px`;
+          sb.style.top = `${pos.y + CARD_H + 6}px`;
+          sb.textContent = isOpen ? 'сховати рідню' : `рідня +${sides.length}`;
+          sb.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (showAllSides) {
+              showAllSides = false;
+              document.getElementById('btn-sides').setAttribute('aria-pressed', 'false');
+              document.getElementById('btn-sides').textContent = 'Показати бічні гілки';
+              expandedSides.clear();
+            } else if (expandedSides.has(id)) {
+              expandedSides.delete(id);
+            } else {
+              expandedSides.add(id);
+            }
+            renderTree();
+          });
+          nodesEl.appendChild(sb);
+        }
+      });
+
+      applyTransform();
+    }
+
+    function fitToViewport() {
+      if (!currentLayout) return;
+      const vw = treeView.clientWidth || 900;
+      const vh = treeView.clientHeight || 580;
+      scale = Math.max(0.32, Math.min(1.0, Math.min((vw - 24) / currentLayout.width, (vh - 24) / currentLayout.height)));
+      tx = Math.max(12, (vw - currentLayout.width * scale) / 2);
+      ty = Math.max(12, (vh - currentLayout.height * scale) / 2);
+      applyTransform();
+    }
+
+    function centerOnPerson(id) {
+      if (!currentLayout || !currentLayout.positions[id]) return;
+      const pos = currentLayout.positions[id];
+      const vw = treeView.clientWidth || 900;
+      const vh = treeView.clientHeight || 580;
+      scale = Math.max(scale, 0.78);
+      tx = vw / 2 - (pos.x + CARD_W / 2) * scale;
+      ty = vh / 2 - (pos.y + CARD_H / 2) * scale;
+      applyTransform();
+    }
+
+    function getRelatives(id) {
+      const p = byId[id];
+      const res = [];
+      const seen = new Set();
+      function add(role, person) {
+        if (!person || seen.has(person.id)) return;
+        seen.add(person.id);
+        res.push({ role, p: person });
+      }
+      if (p.father && byId[p.father]) add('батько', byId[p.father]);
+      if (p.mother && byId[p.mother]) add('мати', byId[p.mother]);
+      PEOPLE.forEach(o => {
+        if (o.stepFatherOf === id) add('вітчим', o);
+      });
+      if (p.spouseOf && byId[p.spouseOf]) add('дружина', byId[p.spouseOf]);
+      if (p.stepFatherOf && byId[p.stepFatherOf]) add('падчерка (удочерив у 5 р.)', byId[p.stepFatherOf]);
+      PEOPLE.forEach(o => {
+        if (o.father === id || o.mother === id) add('дитина', o);
+      });
+      if (p.sideOf && byId[p.sideOf] && !p.spouseOf) add('рідня', byId[p.sideOf]);
+      (sidesByOwner[id] || []).forEach(s => add(s.badge || 'рідня', s));
+      return res;
+    }
+
+    function renderSidebar(id) {
+      const p = byId[id];
+      if (!p) return;
+      const br = BRANCHES[p.branch] || BRANCHES.luk;
+      const genInfo = GEN_LABELS[p.gen] || ['', ''];
+      const pane = document.getElementById('card-pane');
+
+      const lifeHtml = (p.life && p.life.length)
+        ? `<h3>Життєпис</h3><ol class="life">${p.life.map(ev => `<li><span class="yr">${ev.y}</span>${ev.t}</li>`).join('')}</ol>`
+        : '';
+
+      const notesHtml = (p.notes && p.notes.length)
+        ? `<h3>Що ще відомо</h3><ul class="notes">${p.notes.map(n => `<li>${n}</li>`).join('')}</ul>`
+        : '';
+
+      const rels = getRelatives(id);
+      const relHtml = rels.length
+        ? `<h3>Родина</h3><div class="rel-list">${rels.map(r => `<button class="rel-btn" data-jump="${r.p.id}"><span>${r.role}:</span>${r.p.name}</button>`).join('')}</div>`
+        : '';
+
+      const srcHtml = (p.sources && p.sources.length)
+        ? `<h3>Джерела (FamilySearch)</h3>${p.sources.map(s => `<a class="src-link" href="${s.url}" target="_blank" rel="noopener noreferrer">↗ ${s.label}</a>`).join('')}`
+        : '';
+
+      const searchHtml = p.search
+        ? `<h3>Пошук і сумніви</h3><p style="margin:0;font-size:14.5px;">${p.search}</p>`
+        : '';
+
+      const photosHtml = (p.photos && p.photos.length)
+        ? `<h3>Фотографії та документи</h3><div class="photos-grid">${p.photos.map((ph, idx) => `<button type="button" class="photo-thumb" data-photo-idx="${idx}"><img src="${ph.src}" alt="${ph.cap}" /><span>${ph.cap}</span></button>`).join('')}</div>`
+        : '';
+
+      const maidenBoxHtml = p.maiden
+        ? `<div class="aside-meta" style="margin-top:4px;"><b>Дівоче прізвище:</b> ${p.maiden}</div>`
+        : '';
+
+      pane.innerHTML = `
+        <div class="aside-bar" style="background:${br.css}"></div>
+        <h2>${p.name}</h2>
+        <div class="aside-meta">${p.relation} • Покоління ${genInfo[0]} (${genInfo[1]}) • Гілка ${br.name}</div>
+        ${maidenBoxHtml}
+        <div class="status-box" style="border-left-color:${br.css}">
+          <span class="d-inline ${p.ev}"></span>
+          <span>${EVIDENCE_TEXT[p.ev]}</span>
+        </div>
+        ${photosHtml}
+        ${lifeHtml}
+        ${notesHtml}
+        ${relHtml}
+        ${srcHtml}
+        ${searchHtml}
+      `;
+
+      pane.querySelectorAll('[data-photo-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ph = p.photos[Number(btn.dataset.photoIdx)];
+          if (!ph) return;
+          const dlg = document.getElementById('lightbox');
+          document.getElementById('lb-img').src = ph.src;
+          document.getElementById('lb-cap').textContent = ph.cap;
+          dlg.showModal();
+        });
+      });
+
+      pane.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.jump;
+          // Ensure side branch is open if jumping to a side relative
+          const tp = byId[targetId];
+          if (tp && tp.sideOf) expandedSides.add(tp.sideOf);
+          selectPerson(targetId, true);
+        });
+      });
+    }
+
+    function renderList() {
+      const wrap = document.getElementById('people-list');
+      let html = `<table class="plist"><thead><tr>
+        <th>Людина</th><th>Роки й місце</th><th>Гілка</th><th>Підтвердження</th><th>Джерел</th><th>Що шукаємо</th>
+      </tr></thead><tbody>`;
+
+      for (let g = 1; g <= 11; g++) {
+        const group = PEOPLE.filter(p => p.gen === g);
+        if (!group.length) continue;
+        html += `<tr class="gen-head"><td colspan="6">Покоління ${GEN_LABELS[g][0]} — ${GEN_LABELS[g][1]} (${group.length})</td></tr>`;
+        group.forEach(p => {
+          const br = BRANCHES[p.branch] || BRANCHES.luk;
+          html += `<tr class="p-row" data-id="${p.id}" aria-current="${p.id === selectedId ? 'true' : 'false'}">
+            <td><b>${p.name}</b>${p.badge ? ` <em class="bg">${p.badge}</em>` : ''}</td>
+            <td>${p.sub || '—'}</td>
+            <td><span class="branch-dot" style="background:${br.css}"></span>${br.name}</td>
+            <td>${EVIDENCE_TEXT[p.ev]}</td>
+            <td>${(p.sources || []).length}</td>
+            <td style="color:var(--soft);font-size:13px;">${p.search || '—'}</td>
+          </tr>`;
+        });
+      }
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll('.p-row').forEach(row => {
+        row.addEventListener('click', () => selectPerson(row.dataset.id, false));
+      });
+    }
+
+    function selectPerson(id, shouldCenter = false) {
+      if (!byId[id]) return;
+      selectedId = id;
+      history.replaceState(null, '', `#${id}`);
+      renderTree();
+      renderSidebar(id);
+      if (viewMode === 'list') renderList();
+      if (shouldCenter && viewMode === 'tree') centerOnPerson(id);
+    }
+
+    // Search datalist
+    const datalist = document.getElementById('person-names');
+    PEOPLE.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.name;
+      datalist.appendChild(opt);
+    });
+    document.getElementById('find-person').addEventListener('change', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) return;
+      const found = PEOPLE.find(p => p.name.toLowerCase() === q) || PEOPLE.find(p => p.name.toLowerCase().includes(q));
+      if (found) {
+        if (found.sideOf) expandedSides.add(found.sideOf);
+        collapsed.clear();
+        selectPerson(found.id, true);
+      }
+    });
+
+    // View mode buttons
+    const btnTree = document.getElementById('btn-tree');
+    const btnList = document.getElementById('btn-list');
+    const treeWrap = document.getElementById('tree-wrap');
+    const peopleList = document.getElementById('people-list');
+
+    function setView(mode) {
+      viewMode = mode;
+      btnTree.setAttribute('aria-pressed', String(mode === 'tree'));
+      btnList.setAttribute('aria-pressed', String(mode === 'list'));
+      treeWrap.classList.toggle('hidden', mode !== 'tree');
+      peopleList.classList.toggle('active', mode === 'list');
+      if (mode === 'list') renderList();
+      else renderTree();
+    }
+    btnTree.addEventListener('click', () => setView('tree'));
+    btnList.addEventListener('click', () => setView('list'));
+
+    // Side branches toggle
+    const btnSides = document.getElementById('btn-sides');
+    btnSides.addEventListener('click', () => {
+      showAllSides = !showAllSides;
+      btnSides.setAttribute('aria-pressed', String(showAllSides));
+      btnSides.textContent = showAllSides ? 'Сховати бічні гілки' : 'Показати бічні гілки';
+      renderTree();
+      fitToViewport();
+    });
+
+    // Zoom & Fit
+    document.getElementById('btn-fit').addEventListener('click', fitToViewport);
+    document.getElementById('btn-in').addEventListener('click', () => {
+      scale = Math.min(1.5, +(scale * 1.18).toFixed(3));
+      applyTransform();
+    });
+    document.getElementById('btn-out').addEventListener('click', () => {
+      scale = Math.max(0.28, +(scale / 1.18).toFixed(3));
+      applyTransform();
+    });
+
+    // Drag-to-pan & mousewheel zoom
+    treeView.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      isDragging = true;
+      dragX = e.clientX - tx;
+      dragY = e.clientY - ty;
+      treeView.classList.add('dragging');
+      treeView.setPointerCapture(e.pointerId);
+    });
+    treeView.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      tx = e.clientX - dragX;
+      ty = e.clientY - dragY;
+      applyTransform();
+    });
+    treeView.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      treeView.classList.remove('dragging');
+      if (treeView.hasPointerCapture(e.pointerId)) treeView.releasePointerCapture(e.pointerId);
+    });
+    treeView.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = treeView.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const prev = scale;
+      scale = Math.max(0.28, Math.min(1.5, +(scale * (e.deltaY < 0 ? 1.09 : 0.92)).toFixed(3)));
+      tx = mx - (mx - tx) * (scale / prev);
+      ty = my - (my - ty) * (scale / prev);
+      applyTransform();
+    }, { passive: false });
+
+    // Lightbox close
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lb-close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+    // Init
+    const hashId = location.hash.replace('#', '');
+    if (hashId && byId[hashId]) selectedId = hashId;
+    renderTree();
+    renderSidebar(selectedId);
+    fitToViewport();
+    window.addEventListener('resize', applyTransform);
+  </script>
+</body>
+</html>
